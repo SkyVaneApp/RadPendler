@@ -1,6 +1,6 @@
 # Changelog
 
-## Unveröffentlicht (für das nächste Release)
+## 1.29 (Build 70) (für das nächste Release)
 
 - Anonyme Nutzungsstatistik (App-Starts, abschaltbar in den Einstellungen)
 - **VBB-Server-Wechsel auch ohne Neustart:** welcher VBB-Server gefragt wird, entscheidet jetzt jede Anfrage neu.
