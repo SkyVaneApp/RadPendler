@@ -76,7 +76,12 @@ struct RadPendlerApp: App {
                 // App mit Szenen bekommt `applicationDidEnterBackground` nie
                 // zu sehen — `scenePhase` ist der Weg, der wirklich feuert.
                 .onChange(of: phase) { _, now in
-                    if now == .background { BackgroundReplan.schedule() }
+                    if now == .background {
+                        BackgroundReplan.schedule()
+                        // Ohne Zuhause und Arbeit kann die App nichts: einmal daran erinnern.
+                        let missing = settings.homePlace == nil || settings.workPlace == nil
+                        Task { await SetupNudge.update(missing: missing) }
+                    }
                     if now != .active { StartGuard.leftForeground() }
                     // Was eine Fahrt gedunkelt hat und nicht mehr aufhellen
                     // konnte — beendet im Hintergrund, App abgestürzt —, wird

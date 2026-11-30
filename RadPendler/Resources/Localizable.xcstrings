@@ -34,6 +34,17 @@
         }
       }
     },
+    "%@ ab %@. Sieh nach, ob Rad + Bahn heute besser passt.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ from %2$@. See whether bike + train suits you better today."
+          }
+        }
+      }
+    },
     "%@ an Hauptstraßen": {
       "extractionState": "manual",
       "localizations": {
@@ -496,6 +507,17 @@
         }
       }
     },
+    "Abbiegehinweise": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn prompts"
+          }
+        }
+      }
+    },
     "ABGEFAHREN": {
       "extractionState": "manual",
       "localizations": {
@@ -672,6 +694,17 @@
         }
       }
     },
+    "Ampeln ausgewertet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traffic lights, analysed"
+          }
+        }
+      }
+    },
     "Ampeln unbekannt": {
       "extractionState": "manual",
       "localizations": {
@@ -778,6 +811,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Guide"
+          }
+        }
+      }
+    },
+    "Ansehen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show"
           }
         }
       }
@@ -925,6 +969,17 @@
         }
       }
     },
+    "Beispiel für Heatmap und Ampelauswertung": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Example of heatmap and traffic-light analysis"
+          }
+        }
+      }
+    },
     "BRouter: unerwartete Antwort": {
       "extractionState": "manual",
       "localizations": {
@@ -1042,6 +1097,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Transit"
+          }
+        }
+      }
+    },
+    "Bus und Bahn auch mit Leihroller oder -rad bis zur Haltestelle.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bus and train, with a rental scooter or bike to the stop."
           }
         }
       }
@@ -1229,6 +1295,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "The buffer makes the trip arrive that much earlier. It does not count towards the travel time shown; slack before setting off is the preparation time."
+          }
+        }
+      }
+    },
+    "Der Regen-Hinweis kommt höchstens einmal am Tag, nur werktags und nur, wenn es zu deiner gewohnten Abfahrtszeit auf dem Weg regnet. Die Zeit lernt die App aus deinen Fahrten, auf diesem Gerät. — Die Tipps erscheinen höchstens alle drei Tage über den Verkehrsmitteln und jeder nur einmal.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The rain alert comes at most once a day, on weekdays only, and only if it rains on your way at your usual departure time. The app learns that time from your rides, on this device. — Tips appear above the travel modes at most every three days, each one only once."
           }
         }
       }
@@ -1717,6 +1794,17 @@
         }
       }
     },
+    "Einschalten": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on"
+          }
+        }
+      }
+    },
     "Einstellungen": {
       "extractionState": "manual",
       "localizations": {
@@ -1955,6 +2043,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rides"
+          }
+        }
+      }
+    },
+    "Fahrten und Einstellungen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rides and settings"
           }
         }
       }
@@ -2344,6 +2443,17 @@
         }
       }
     },
+    "Halte 7 / Plan 9": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stops 7 / plan 9"
+          }
+        }
+      }
+    },
     "Hauptstraße": {
       "extractionState": "manual",
       "localizations": {
@@ -2377,6 +2487,17 @@
         }
       }
     },
+    "Heatmap deiner Fahrten": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heatmap of your rides"
+          }
+        }
+      }
+    },
     "Hilfe und Rechtliches": {
       "extractionState": "manual",
       "localizations": {
@@ -2395,6 +2516,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Help and feedback"
+          }
+        }
+      }
+    },
+    "Hinweis schließen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close tip"
+          }
+        }
+      }
+    },
+    "Hinweise": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tips and alerts"
           }
         }
       }
@@ -2454,6 +2597,17 @@
         }
       }
     },
+    "Im Menü deine Fahrten mit Heatmap und Ampelauswertung, die Einstellungen und diese Kurzanleitung.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the menu: your rides with heatmap and traffic-light analysis, the settings and this quick tour."
+          }
+        }
+      }
+    },
     "Im Menü stehen drei Fähnchen: wie das Telefon, Deutsch, English. Die Umstellung wirkt sofort, ohne Neustart — auch Zahlen und Uhrzeiten folgen mit.": {
       "extractionState": "manual",
       "localizations": {
@@ -2494,6 +2648,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "If the destination is your work address (Settings → commute), the search starts with “Arrival”, otherwise with “Departure now”."
+          }
+        }
+      }
+    },
+    "Jede Fahrt zählt ihre Halte gegen den Plan. Die App lernt deine Ampeln und plant ihre echte Wartezeit ein.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every ride counts its stops against the plan. The app learns your traffic lights and plans with their real waiting time."
+          }
+        }
+      }
+    },
+    "Jeder Kasten ist eine Art zu fahren, mit Ankunftszeit. Die beste ist markiert – ein Tipp zeigt die anderen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each box is a way to travel, with its arrival time. The best one is marked – a tap shows the others."
           }
         }
       }
@@ -2663,6 +2839,39 @@
         }
       }
     },
+    "Kurzanleitung": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick tour"
+          }
+        }
+      }
+    },
+    "Kurzanleitung wieder zeigen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show quick tour again"
+          }
+        }
+      }
+    },
+    "Los geht’s": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let’s go"
+          }
+        }
+      }
+    },
     "LOS IN": {
       "extractionState": "manual",
       "localizations": {
@@ -2670,6 +2879,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "LEAVE IN"
+          }
+        }
+      }
+    },
+    "Losfahren": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off you go"
           }
         }
       }
@@ -2828,6 +3048,17 @@
         }
       }
     },
+    "Mit dem E-Roller zur Bahn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-scooter to the train"
+          }
+        }
+      }
+    },
     "Mitteilungen sind aus — in den iOS-Einstellungen erlauben": {
       "extractionState": "manual",
       "localizations": {
@@ -2934,6 +3165,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ to go, arriving %@"
+          }
+        }
+      }
+    },
+    "Noch ein Schritt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One more step"
           }
         }
       }
@@ -3092,6 +3334,39 @@
         }
       }
     },
+    "Oben links das Wetter auf deiner Strecke: wie warm, und ob und ab wann es regnet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top left, the weather on your route: how warm, and whether and when it rains."
+          }
+        }
+      }
+    },
+    "Oben rechts: wann du ankommst, laufend nachgerechnet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top right: when you arrive, recalculated as you go."
+          }
+        }
+      }
+    },
+    "Oben Start und Ziel antippen, die Karte zeigt die Wege. Das Haus setzt mit einem Tipp deine Pendelstrecke ein.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap start and destination at the top; the map shows the routes. The house fills in your commute with one tap."
+          }
+        }
+      }
+    },
     "OpenStreetMap antwortet gerade nicht": {
       "extractionState": "manual",
       "localizations": {
@@ -3187,6 +3462,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pause"
+          }
+        }
+      }
+    },
+    "Pause und Ende": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause and finish"
           }
         }
       }
@@ -3389,6 +3675,17 @@
         }
       }
     },
+    "Rad, Bahn oder Auto?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bike, train or car?"
+          }
+        }
+      }
+    },
     "RadPendler auf dem iPhone öffnen — der Plan kommt von dort.": {
       "extractionState": "manual",
       "localizations": {
@@ -3466,6 +3763,17 @@
         }
       }
     },
+    "Regen auf deinem Weg": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rain on your way"
+          }
+        }
+      }
+    },
     "Regen auf der Radstrecke%@ — Rad in die Bahn": {
       "extractionState": "manual",
       "localizations": {
@@ -3484,6 +3792,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rain along the route: Open-Meteo.com, CC BY 4.0, based on DWD ICON-D2."
+          }
+        }
+      }
+    },
+    "Regen im Blick": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rain at a glance"
+          }
+        }
+      }
+    },
+    "Regen-Hinweis zur Pendelzeit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rain alert at commute time"
           }
         }
       }
@@ -3917,6 +4247,28 @@
         }
       }
     },
+    "Tempo, Halte und Ankunft; ein Tipp auf die Zahlen schaltet weiter. Vor jeder Abbiegung erscheint oben ein Pfeil mit Ton.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed, stops and arrival; tap the numbers to switch. Before every turn an arrow appears at the top, with a sound."
+          }
+        }
+      }
+    },
+    "Tippe auf „Fahrt“: vor jeder Abbiegung erscheint ein Pfeil mit Ton, auch bei gesperrtem Bildschirm.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap “Ride”: before every turn an arrow appears with a sound, even with the screen locked."
+          }
+        }
+      }
+    },
     "Tippen für %@": {
       "extractionState": "manual",
       "localizations": {
@@ -3957,6 +4309,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap to search. Whatever you picked once is at the top next time — the more often used, the further up."
+          }
+        }
+      }
+    },
+    "Tipps zu Funktionen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feature tips"
+          }
+        }
+      }
+    },
+    "Trag Zuhause und Arbeit ein – dann plant RadPendler deinen Weg mit einem Tipp.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add home and work – then RadPendler plans your commute with one tap."
           }
         }
       }
@@ -4023,6 +4397,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Below the map it says how old the result is — “As of 14:48 · just now”. Tapping it plans again."
+          }
+        }
+      }
+    },
+    "Unter „Fahrten“ zeigt die Flamme alle deine Wege auf einer Karte – je öfter, desto heißer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Under “Rides”, the flame shows all your routes on one map – the more often, the hotter."
+          }
+        }
+      }
+    },
+    "Unterwegs": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the way"
           }
         }
       }
@@ -4243,6 +4639,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arrive when?"
+          }
+        }
+      }
+    },
+    "Wann du los musst": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When to leave"
           }
         }
       }
@@ -4518,6 +4925,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "None of these rides has its line on this device."
+          }
+        }
+      }
+    },
+    "Zu Fuß zur Haltestelle nur über beleuchtete Wege – gut für den dunklen Heimweg.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walk to the stop on lit paths only – good for the way home in the dark."
           }
         }
       }
@@ -5622,6 +6040,17 @@
         }
       }
     },
+    "Zählt bis zum Losgehen und warnt 10, 5 und 1 Minute vorher – auch bei gesperrtem Bildschirm. Ein Tipp schaltet ihn ab.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Counts down to leaving and warns 10, 5 and 1 minute before – even with the screen locked. A tap turns it off."
+          }
+        }
+      }
+    },
     "© 2026 AK. Alle Zeiten ohne Gewähr.": {
       "extractionState": "manual",
       "localizations": {
@@ -5695,6 +6124,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "avg / plan"
+          }
+        }
+      }
+    },
+    "Ø 21 km/h · 14 Ampeln gelernt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ø 21 km/h · 14 lights learned"
           }
         }
       }
@@ -5787,6 +6227,17 @@
         }
       }
     },
+    "Überspringen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        }
+      }
+    },
     "„Abfahrt“ sucht ab einer Startzeit — Jetzt oder eine der gespeicherten Startzeiten.": {
       "extractionState": "manual",
       "localizations": {
@@ -5816,6 +6267,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "“Automatic” lets the screen turn with the phone; on a handlebar that is often in the way. — A ride starts in landscape, or however you last set it during a ride; the button for it is at the top left of the ride screen. After the ride the orientation from here applies again. — If the recording stands in the same spot and there is no known traffic light there, it pauses by itself after the first time set — and carries on as soon as you move again; location stays on meanwhile, but frugally. After the second time it ends and counts up to the start of the standstill: that is the “arrived and forgot to tap end” case. A deliberate break is the “Pause” button instead: it stops the clock and switches location off entirely, and the break counts neither as ride time nor as a stop — unlike the standing before an automatic pause, which was a stop like any other. — While recording, the screen stays on until you end the ride; that costs battery and is meant to. It does go dark after 30 seconds while you are not touching it — and bright again at the first tap, and likewise when a turn is coming up or you are off the route. During a ride that is the largest item on the battery bill, larger than location tracking. While the phone is charging it stays bright, with nothing to switch. — If you leave the route, an arrow points back. It recalculates from 200 m off the route, and only after a few seconds in a row, so that a detour around road works does not trigger a replan. — Anyone standing still on the way has stopped — at a traffic light or anywhere else, even where no map knows one; only standing before setting off and after arriving never counts, that is your own front door. The app remembers such places and counts them in next time. It also counts where a recording got through without stopping: a learned junction costs the plan its measured time across every pass, not the configured average. They stay on your devices and in your iCloud."
+          }
+        }
+      }
+    },
+    "„Fahrt beenden“ speichert die Fahrt mit Auswertung: Halte gegen Plan, Wartezeit, Strecke.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“End ride” saves the ride with its analysis: stops against plan, waiting time, distance."
+          }
+        }
+      }
+    },
+    "„Fahrt“ zeichnet auf: Abbiegungen werden angesagt, Halte gezählt und deine Ampeln gelernt.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Ride” records: turns are announced, stops counted and your traffic lights learned."
           }
         }
       }

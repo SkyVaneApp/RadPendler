@@ -17,6 +17,8 @@ final class QAWalkthroughTests: XCTestCase {
         dir = URL(fileURLWithPath: path)
         continueAfterFailure = true
         app = XCUIApplication()
+        // Ohne Kurzanleitung und Hinweise (`CoachLaunch.storeShot`).
+        app.launchArguments += ["-storeShot", "YES"]
         app.launch()
     }
 

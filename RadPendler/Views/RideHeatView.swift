@@ -56,6 +56,8 @@ struct RideHeatView: View {
         .navigationTitle(L("Heatmap"))
         .navigationBarTitleDisplayMode(.inline)
         .task(id: mode) { await load() }
+        // Wer sie einmal gesehen hat, braucht keinen Hinweis mehr (`FeatureHints`).
+        .onAppear { UserDefaults.standard.set(true, forKey: FeatureHints.heatmapKey) }
     }
 
     @ViewBuilder private var map: some View {

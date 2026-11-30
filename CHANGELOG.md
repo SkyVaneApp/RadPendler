@@ -9,6 +9,20 @@
 - **Transitous springt ein, wenn der VBB-Server weg ist:** ist der Server nicht zu erreichen oder antwortet er mit
   einer Fehlerseite statt einer Auskunft, plant die App Bahn und Rad + Bahn mit Transitous, so wie bisher schon bei
   abgelehntem Zugang. Ohne Netz bleibt es bei der Meldung „kein Netz“.
+- **Kurzanleitung in Bausteinen** (wie FlightCoach Android): beim ersten Öffnen dunkelt die Seite ab, je ein
+  Element bleibt hell, eine Sprechblase mit Pfeil erklärt es — Start und Ziel, Wetter, Countdown, Menü (mit
+  Beispiel-Heatmap). Sobald zum ersten Mal Verbindungen dastehen: Verkehrsmittel und „Fahrt“. Beim ersten Start
+  einer Fahrt: Tafel, Pause/Ende, Ankunft (schließt sich nach 30 s von selbst). Wieder: Menü → „Kurzanleitung“
+  oder Einstellungen → „Kurzanleitung wieder zeigen“.
+- **Tipps zu Funktionen ab und zu:** eine schmale Karte über den Verkehrsmitteln zu Abbiegehinweisen, Heatmap,
+  Ampelauswertung, nur beleuchteten Wegen und Leihroller zur Bahn — frühestens am dritten Tag, höchstens alle drei
+  Tage, jede nur einmal, nur wenn sie passt (Schalter noch aus, genug Fahrten). Beleuchtete Wege und Leihroller
+  lassen sich direkt einschalten. Abschaltbar in den Einstellungen („Hinweise“).
+- **Regen-Hinweis zur Pendelzeit:** aus den eigenen Werktagsfahrten lernt die App die gewohnte Abfahrt (morgens und
+  nachmittags, ab drei Fahrten) und meldet sich 20 bis 120 Minuten davor, wenn es auf dem Weg regnet — höchstens
+  einmal am Tag, nur werktags, alles auf dem Gerät. Wer am ersten Tag Zuhause oder Arbeit nicht eingetragen hat,
+  bekommt am nächsten Abend eine einzige Erinnerung. Beides leise (vorläufige Erlaubnis, ohne Dialog), solange
+  Mitteilungen nicht ausdrücklich erlaubt sind. Grenzen als Tests in `NudgeRulesTests`.
 
 ## 1.28.1 (Build 69) — Support- und Datenschutzadressen auf skyvane.app, Kontakt info@skyvane.app
 

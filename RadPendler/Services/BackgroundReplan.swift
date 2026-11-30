@@ -80,7 +80,10 @@ enum BackgroundReplan {
     /// angemeldet: eine Weckzeit für eine Frage, die niemand gestellt hat,
     /// kostet nur Strom.
     static func schedule(after seconds: TimeInterval = interval) {
-        guard remembered != nil else { return BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: taskID) }
+        // Auch für den Regen-Hinweis zur gewohnten Pendelzeit (`CommuteNudge`).
+        guard remembered != nil || CommuteNudge.armed else {
+            return BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: taskID)
+        }
         let request = BGAppRefreshTaskRequest(identifier: taskID)
         request.earliestBeginDate = Date(timeIntervalSinceNow: seconds)
         // Scheitert im Simulator immer und auf dem Gerät, wenn die
@@ -113,8 +116,9 @@ enum BackgroundReplan {
     @MainActor private static let planner = TripPlanner()
 
     @MainActor static func run() async {
-        guard let question = remembered else { return }
         let settings = live?() ?? AppSettings()
+        await CommuteNudge.check(settings: settings)
+        guard let question = remembered else { return }
         guard let origin = settings.origin, let destination = settings.destination else { return }
         let target: PlanTarget = question.isArrival ? .arriveBy(question.date ?? .now)
                                                     : .departAfter(question.date ?? .now)

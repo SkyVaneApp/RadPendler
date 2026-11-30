@@ -368,6 +368,10 @@ struct ModeSettingsView: View {
 /// Alles Übrige: Anzeige und Verhalten während einer Fahrt, Hilfe, Rechtliches.
 struct SettingsView: View {
     @Environment(AppSettings.self) private var settings
+    @Environment(\.dismiss) private var dismiss
+    @AppStorage(CoachStep.homeSeenKey) private var coachSeen = false
+    @AppStorage(CoachStep.planSeenKey) private var coachPlanSeen = false
+    @AppStorage(CoachStep.rideSeenKey) private var coachRideSeen = false
     @State private var notifications: Alarm.Permission = .unknown
     @State private var sharing = false
     @AppStorage(StartPing.enabledKey) private var startPing = true
@@ -411,6 +415,23 @@ struct SettingsView: View {
                     Text(L("Fahrt aufzeichnen"))
                 } footer: {
                     Hint(L("„Automatisch“ lässt den Bildschirm mitdrehen; am Lenker ist das oft im Weg. — Eine Fahrt beginnt quer, oder so, wie du es während der letzten Fahrt zuletzt eingestellt hast; der Knopf dafür steht oben links auf dem Fahrtbildschirm. Nach der Fahrt gilt wieder die Ausrichtung von hier. — Steht die Aufzeichnung an derselben Stelle und ist dort keine bekannte Ampel, hält sie nach der ersten eingestellten Zeit von selbst an — und läuft weiter, sobald es weitergeht; die Ortung bleibt dabei an, aber sparsam. Nach der zweiten Zeit beendet sie sich und zählt bis zum Anfang des Stillstands: das ist der Fall „angekommen und vergessen, auf beenden zu tippen“. Eine gewollte Unterbrechung ist dagegen der Knopf „Pause“: er hält die Uhr an und schaltet die Ortung ganz ab, und die Pause zählt weder zur Fahrzeit noch als Halt — anders als das Stehen vor einer automatischen Pause, das ein Halt war wie jeder andere. — Während einer Aufzeichnung bleibt der Bildschirm an, bis du die Fahrt beendest; das kostet Strom und ist so gewollt. Er wird aber nach 30 Sekunden dunkel, solange du ihn nicht anfasst — und beim ersten Antippen wieder hell, ebenso wenn eine Abbiegung ansteht oder du neben der Route bist. Das ist während einer Fahrt der größte Posten auf der Stromrechnung, größer als die Ortung. Am Strom bleibt er hell, ohne dass du etwas umstellen musst. — Verlässt du die Route, zeigt ein Pfeil zurück. Neu berechnet wird ab 200 m daneben, und erst nach ein paar Sekunden am Stück, damit ein Bogen um eine Baustelle keine Neuplanung auslöst. — Wer unterwegs steht, hält — gleich, ob an einer Ampel oder sonst wo, auch wenn keine Karte dort eine kennt; nur das Stehen vor dem Losfahren und nach dem Ankommen zählt nie, das ist die eigene Haustür. Solche Stellen merkt sich die App und rechnet sie beim nächsten Mal mit ein. Mitgezählt wird auch, wo eine Aufzeichnung ohne Halt durchkam: eine gelernte Kreuzung kostet beim Planen ihre gemessene Zeit über alle Vorbeifahrten, nicht den eingestellten Mittelwert. Sie bleiben auf deinen Geräten und in deiner iCloud."))
+                }
+                Section {
+                    Toggle(L("Regen-Hinweis zur Pendelzeit"), isOn: $settings.commuteNudges)
+                    Toggle(L("Tipps zu Funktionen"), isOn: $settings.featureHints)
+                    Button {
+                        // Alle drei Bausteine wieder; die Startseite beginnt, sobald diese Seite zu ist.
+                        coachPlanSeen = false
+                        coachRideSeen = false
+                        coachSeen = false
+                        dismiss()
+                    } label: {
+                        Label(L("Kurzanleitung wieder zeigen"), systemImage: "hand.point.up.left")
+                    }
+                } header: {
+                    Text(L("Hinweise"))
+                } footer: {
+                    Hint(L("Der Regen-Hinweis kommt höchstens einmal am Tag, nur werktags und nur, wenn es zu deiner gewohnten Abfahrtszeit auf dem Weg regnet. Die Zeit lernt die App aus deinen Fahrten, auf diesem Gerät. — Die Tipps erscheinen höchstens alle drei Tage über den Verkehrsmitteln und jeder nur einmal."))
                 }
                 Section {
                     // Kontakt als Seite, nicht als Adresse: eine Adresse im

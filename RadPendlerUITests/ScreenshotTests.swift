@@ -15,6 +15,8 @@ final class ScreenshotTests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = true
         app = XCUIApplication()
+        // Ohne Kurzanleitung und Hinweise (`CoachLaunch.storeShot`).
+        app.launchArguments += ["-storeShot", "YES"]
         app.launch()
     }
 

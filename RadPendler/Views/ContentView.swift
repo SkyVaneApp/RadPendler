@@ -38,6 +38,15 @@ struct ContentView: View {
     @State private var startNote: String?
     /// Der Knopf „Fahrt“ wartet gerade auf die Ortung; ein zweiter Tipp zählt nicht.
     @State private var checkingStart = false
+    /// Die Kurzanleitung: welcher Schritt gerade steht und welche Bausteine dran sind.
+    @State private var coachStep: CoachStep?
+    @State private var coachTour: [CoachStep] = CoachStep.home + CoachStep.plan
+    @AppStorage(CoachStep.homeSeenKey) private var coachSeen = false
+    @AppStorage(CoachStep.planSeenKey) private var coachPlanSeen = false
+    @AppStorage(CoachStep.rideSeenKey) private var coachRideSeen = false
+    /// Der Hinweis auf eine Funktion, der gerade steht (`FeatureHints`).
+    @State private var hint: FeatureHint?
+    @Environment(\.scenePhase) private var phase
 
     /// Die vier Einträge im Menü. Aus einer Seite mit sechzehn Abschnitten
     /// sind vier geworden, jede mit einer Frage: wohin, wie, womit, und wie
@@ -124,7 +133,7 @@ struct ContentView: View {
                         if tracker.isRecording {
                             RideClock(weather: weather)
                         } else if let weather {
-                            WeatherPill(rain: weather)
+                            WeatherPill(rain: weather).coachMark(.weather)
                         } else {
                             Text("RadPendler").display(.headline)
                         }
@@ -145,7 +154,7 @@ struct ContentView: View {
                     // Während einer Fahrt sagt die Leiste nicht mehr, wann man
                     // losgehen soll — sie sagt, wann man ankommt.
                     if tracker.isRecording {
-                        RideArrivalPill()
+                        RideArrivalPill().coachMark(.rideArrival)
                     } else {
                         Button { model.toggleCountdown() } label: {
                             CountdownBox(option: model.activeCountdown,
@@ -154,6 +163,7 @@ struct ContentView: View {
                         }
                         .buttonStyle(.plain)
                         .disabled(model.countdownOption == nil && !model.countdownStopped)
+                        .coachMark(.countdown)
                     }
                 }
                 // iOS 26 packs neighbouring bar items into one glass capsule;
@@ -161,7 +171,7 @@ struct ContentView: View {
                 if #available(iOS 26.0, *) {
                     ToolbarSpacer(.fixed, placement: .topBarTrailing)
                 }
-                ToolbarItem(placement: .topBarTrailing) { menu }
+                ToolbarItem(placement: .topBarTrailing) { menu.coachMark(.menu) }
             }
             // The warnings have to survive a locked screen, so they are real
             // notifications, rescheduled whenever the trip to watch changes.
@@ -214,9 +224,123 @@ struct ContentView: View {
                 }
                 model.applyDefaultWhen(settings: settings)
                 refresh()
+                CommuteNudge.learn(from: rides.rides.map(\.started))
+                // Erst, wenn die Seite steht: sonst fehlen die Rahmen.
+                try? await Task.sleep(for: .seconds(1.5))
+                startCoachIfDue()
+                updateHint()
             }
+            // Beim ersten Mal mit Verbindungen: der Baustein „plan“.
+            .onChange(of: model.options.isEmpty) { _, empty in
+                guard !empty, coachSeen, !coachPlanSeen, coachStep == nil, !CoachLaunch.storeShot else { return }
+                Task {
+                    try? await Task.sleep(for: .seconds(1.2))
+                    // Läuft inzwischen schon eine Tour (die erste), nimmt sie „plan“ mit.
+                    guard coachStep == nil else { return }
+                    startCoach(CoachStep.plan)
+                }
+            }
+            // Beim ersten Start einer Fahrt: der Baustein „ride“.
+            .onChange(of: tracker.isRecording) { _, recording in
+                if recording { hint = nil }
+                guard recording, !coachRideSeen || CoachLaunch.forcedRide, !CoachLaunch.storeShot else { return }
+                Task {
+                    try? await Task.sleep(for: .seconds(2))
+                    startCoach(CoachStep.ride)
+                    // Wer losfährt, liest nicht: nach 30 s ist die Karte wieder frei.
+                    try? await Task.sleep(for: .seconds(30))
+                    if let step = coachStep, CoachStep.ride.contains(step) {
+                        withAnimation { coachStep = nil }
+                    }
+                }
+            }
+            // „Kurzanleitung wieder zeigen“ in den Einstellungen setzt „gesehen“ zurück.
+            .onChange(of: coachSeen) { _, seen in
+                guard !seen else { return }
+                Task {
+                    try? await Task.sleep(for: .seconds(0.8))
+                    startCoach(CoachStep.home + CoachStep.plan)
+                }
+            }
+            .onChange(of: coachStep) { _, step in
+                guard let step else { return updateHint() }
+                hint = nil
+                // „Gesehen“, sobald ein Schritt des Bausteins dastand — wer die App
+                // mitten in der Tour schließt, bekommt sie nicht noch einmal.
+                if CoachStep.home.contains(step) || step == .map {
+                    coachSeen = true
+                    // Die Kurzanleitung erklärt das Haus schon; die alte Sprechblase
+                    // daran käme sonst obendrauf und verdrängt die Tour.
+                    QuickCommuteTip().invalidate(reason: .actionPerformed)
+                }
+                if CoachStep.plan.contains(step) { coachPlanSeen = true }
+                if CoachStep.ride.contains(step) { coachRideSeen = true }
+            }
+            .onChange(of: phase) { _, now in if now == .active { updateHint() } }
         }
+        .coachOverlay(step: $coachStep, tour: coachTour)
         .tint(Theme.accent)
+    }
+
+    // MARK: Kurzanleitung und Hinweise
+
+    private func startCoachIfDue() {
+        guard !CoachLaunch.storeShot else { return }
+        let tour = CoachStep.home + CoachStep.plan
+        if let n = CoachLaunch.forcedStep {
+            coachTour = tour
+            coachStep = tour[min(max(0, n), tour.count - 1)]
+        } else if !coachSeen {
+            startCoach(tour)
+        }
+    }
+
+    private func startCoach(_ tour: [CoachStep]) {
+        QuickCommuteTip().invalidate(reason: .actionPerformed)
+        // Nur, wenn wenigstens ein Element zu sehen ist — sonst hinge die Tour unsichtbar.
+        guard let first = tour.first(where: { CoachFrames.shared.rects[$0] != nil }) else { return }
+        coachTour = tour
+        withAnimation(.easeInOut(duration: 0.25)) { coachStep = first }
+    }
+
+    private func updateHint() {
+        #if DEBUG
+        // Für Bilder: `-hint heatmap` zeigt diesen Hinweis sofort.
+        if let forced = UserDefaults.standard.string(forKey: "hint").flatMap(FeatureHint.init(rawValue:)) {
+            return hint = coachStep == nil ? forced : nil
+        }
+        #endif
+        guard settings.featureHints, coachSeen, coachStep == nil, !tracker.isRecording,
+              !model.needsAddresses, !CoachLaunch.storeShot else { return hint = nil }
+        let eligible = FeatureHints.eligible(onlyLitWalks: settings.onlyLitWalks, rentalWalks: settings.rentalWalks,
+                                             rides: rides.rides.count,
+                                             heatmapOpened: UserDefaults.standard.bool(forKey: FeatureHints.heatmapKey))
+        let state = FeatureHints.step(FeatureHints.stored, eligible: eligible, now: .now)
+        FeatureHints.stored = state
+        withAnimation(.snappy(duration: 0.25)) { hint = state.current.flatMap(FeatureHint.init(rawValue:)) }
+    }
+
+    private func closeHint() {
+        FeatureHints.stored = FeatureHints.close(FeatureHints.stored)
+        withAnimation(.snappy(duration: 0.25)) { hint = nil }
+    }
+
+    private func act(on hint: FeatureHint) {
+        closeHint()
+        switch hint {
+        case .turns: break
+        case .heatmap, .signals: showRides = true
+        case .litWalks: settings.onlyLitWalks = true; refresh()
+        case .rentals: settings.rentalWalks = true; refresh()
+        }
+    }
+
+    @ViewBuilder private var hintCard: some View {
+        if let hint {
+            FeatureHintCard(hint: hint, onAction: { act(on: hint) }, onClose: closeHint)
+                .padding(.horizontal, Theme.gutter)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+        }
     }
 
     @ViewBuilder private var content: some View {
@@ -245,6 +369,7 @@ struct ContentView: View {
                     header
                     modes
                     tripBar
+                    hintCard
                     rainNote
                     // The column is taller than the controls need, so the
                     // whole detail goes in: why this trip, what kind of route
@@ -284,6 +409,7 @@ struct ContentView: View {
             VStack(spacing: 10) {
                 header
                 map.padding(.horizontal, Theme.gutter)
+                hintCard
                 rainNote
                 modes
                 tripBar
@@ -293,6 +419,10 @@ struct ContentView: View {
     }
 
     private var header: some View {
+        headerView.coachMark(.header)
+    }
+
+    private var headerView: some View {
         RouteHeader(origin: settings.origin, destination: settings.destination,
                     when: $model.when, prepMinutes: settings.prepMinutes,
                     presets: settings.departurePresets,
@@ -321,6 +451,7 @@ struct ContentView: View {
                      onRefresh: { model.refresh(settings: settings, force: true) })
             .frame(minHeight: 150, maxHeight: .infinity)
             .clipShape(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
+            .coachMark(.map)
             .overlay {
                 RoundedRectangle(cornerRadius: Theme.corner, style: .continuous)
                     .strokeBorder(Color.primary.opacity(0.06))
@@ -332,7 +463,7 @@ struct ContentView: View {
     }
 
     private var modes: some View {
-        ModeStrip(model: model).padding(.horizontal, Theme.gutter)
+        ModeStrip(model: model).coachMark(.modes).padding(.horizontal, Theme.gutter)
     }
 
     @ViewBuilder private var tripBar: some View {
@@ -349,6 +480,7 @@ struct ContentView: View {
         }
         if let option = model.selected {
             SelectedTripBar(model: model, option: option, onRecord: { record(option) })
+                .coachMark(.trip)
                 .padding(.horizontal, Theme.gutter)
         }
     }
@@ -482,6 +614,8 @@ struct ContentView: View {
                     menuRow(page.title, page.symbol) { settingsPage = page }
                     Divider().padding(.leading, 44)
                 }
+                menuRow(L("Kurzanleitung"), "hand.point.up.left") { startCoach(CoachStep.home + CoachStep.plan) }
+                Divider().padding(.leading, 44)
                 menuRow(L("Anleitung"), "questionmark.circle") { showHelp = true }
                 Divider()
                 languageRow

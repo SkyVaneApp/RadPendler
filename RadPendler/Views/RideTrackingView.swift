@@ -364,9 +364,11 @@ struct RideTrackingView: View {
                 pauseButton
                 stopButton
             }
+            .coachMark(.rideStop)
         }
         .padding(12)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
+        .coachMark(.ridePanel)
     }
 
     /// Die Zahlen der beiden kurzen Fassungen.

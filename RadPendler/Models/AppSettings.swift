@@ -77,6 +77,10 @@ final class AppSettings {
     var onlyLitWalks: Bool = false { didSet { defaults.set(onlyLitWalks, forKey: "onlyLitWalks") } }
     /// Bus & Bahn auch mit Leihroller oder -rad zur Haltestelle (Transitous).
     var rentalWalks: Bool = false { didSet { defaults.set(rentalWalks, forKey: "rentalWalks") } }
+    /// Mitteilung, wenn es zur gewohnten Pendelzeit regnet (`CommuteNudge`).
+    var commuteNudges: Bool = true { didSet { defaults.set(commuteNudges, forKey: "commuteNudges") } }
+    /// Ab und zu ein Hinweis auf eine Funktion (`FeatureHints`).
+    var featureHints: Bool = true { didSet { defaults.set(featureHints, forKey: "featureHints.on") } }
 
     /// Addresses that have been used before, with how often — the list the
     /// search offers before anything is typed. Device only, like the addresses.
@@ -264,6 +268,8 @@ final class AppSettings {
         // Aufzeichnen
         "learnedSignals",
         "autoStopMinutes", "autoPauseMinutes", "rideSounds",
+        // Hinweise
+        "commuteNudges", "featureHints.on",
         "measuredOverallKmh", "measuredMovingKmh", "measuredRides",
         "bikeOverallKmh", "carOverallKmh", "measuredCarKmh", "measuredCarRides",
         "carAppleFactor", "carAppleFactorRides",
@@ -386,6 +392,8 @@ final class AppSettings {
             .flatMap(OrientationLock.init(rawValue:)) ?? rideOrientation)
         assign(\.autoStopMinutes, Self.double("autoStopMinutes", defaults) ?? autoStopMinutes)
         assign(\.rideSounds, defaults.object(forKey: "rideSounds") as? Bool ?? rideSounds)
+        assign(\.commuteNudges, defaults.object(forKey: "commuteNudges") as? Bool ?? commuteNudges)
+        assign(\.featureHints, defaults.object(forKey: "featureHints.on") as? Bool ?? featureHints)
         assign(\.onlyLitWalks, defaults.object(forKey: "onlyLitWalks") as? Bool ?? onlyLitWalks)
         assign(\.rentalWalks, defaults.object(forKey: "rentalWalks") as? Bool ?? rentalWalks)
         assign(\.autoPauseMinutes, Self.double("autoPauseMinutes", defaults) ?? autoPauseMinutes)

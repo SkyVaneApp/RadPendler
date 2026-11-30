@@ -24,6 +24,9 @@ enum Alarm {
         switch await center.notificationSettings().authorizationStatus {
         case .notDetermined: .unknown
         case .denied: .denied
+        // Leise und vorläufig (`Nudges.mayPost`) reicht nicht für die
+        // Warnungen: die sollen klingeln. Also noch einmal richtig fragen.
+        case .provisional: .unknown
         default: .granted
         }
     }
