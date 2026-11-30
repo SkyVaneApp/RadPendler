@@ -25,6 +25,12 @@ Hochgeladen auf Ansage mit `SKIP_ROUTES=1`, weil Overpass überlastet war (27–
 
 ## Für das nächste Release bereit (30.11.2026)
 
+- **App-Datenschutz-Fragebogen vor der nächsten Einreichung ändern** (StartPing): Nutzungsdaten →
+  Produktinteraktion → Analytik, nicht verknüpft, kein Tracking — siehe `appstore/metadata.md` Punkt 5.
+- Kurzanleitung, Funktionstipps, Regen-Hinweis (30.11.2026): Gerätetest `o17`/`o18` in der Prüfliste
+  (Prüfliste neu veröffentlichen). Bilder: `AstroScripts/x_Skizzen/radpendler/2026-11-30_kurzanleitung.png`.
+  Ungeprüft: „Weiter“ der Fahrt-Tour im Querformat (simweb trifft quer nicht), Regen-Hinweis im Hintergrund.
+
 - VBB-Server je Anfrage aus der Uhr, Rückfall auf Transitous bei totem Server (CHANGELOG „Unveröffentlicht“).
   Committet, nicht hochgeladen. Bis dahin gilt für Build 69: App, die seit vor dem 30.11. im Speicher lag,
   einmal beenden. Offen, klein: Quellenangabe in den Einstellungen nennt noch `fahrinfo.vbb.de`.

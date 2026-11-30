@@ -23,8 +23,12 @@ Paket: `/storepaket` → `build/storepaket-1.26/` (Felder, Bilder, `LIESMICH.md`
    unverändert vom 10.10.2026 (die vier gezeigten Uhrseiten sind seither gleich).
 3. **Was ist neu** — Text unten, **für 1.26**, deutsch und englisch.
 4. Hinweis an die Prüfung, Kategorie, Alter, URLs wie 1.18.
-5. App-Datenschutz unverändert. Neu angesprochen: `vbb.hafas.cloud` (VBB, ab 30.11.), die
-   Leihgeräte kommen über Transitous; die Datenschutzseite nennt beides, veröffentlicht 04.11.2026.
+5. **App-Datenschutz ab 1.29 geändert** (anonyme Nutzungsstatistik, `StartPing`): im Fragebogen
+   ergänzen: Nutzungsdaten → Produktinteraktion → Analytik, nicht mit der Identität verknüpft, kein
+   Tracking (so steht es auch in `PrivacyInfo.xcprivacy`). Datenschutzseite mit dem Absatz
+   veröffentlicht 30.11.2026. Kurzanleitung, Tipps und Regen-Hinweis übertragen nichts Neues (alles
+   auf dem Gerät; die Regenfrage geht wie bisher an Open-Meteo). Weiter angesprochen: `vbb.hafas.cloud`,
+   Leihgeräte über Transitous.
 
 ## Einreichungs-Checkliste (1.18, Build 58)
 
