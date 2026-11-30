@@ -23,9 +23,9 @@ extension TripPlanner {
                     to: .address(name: "Ziel", coordinate: req.destination.coordinate),
                     departing: req.arriveBy ?? req.earliestLeave, arriveBy: req.isArrival,
                     bikeCarriage: false, results: 4)
-            } catch HafasClient.HafasError.denied {
-                // Der VBB weist den Zugang ab (gesperrt, Kontingent): lieber
-                // der bundesweite Fahrplan als gar keiner.
+            } catch let error as HafasClient.HafasError where error.fallsBackToTransitous {
+                // Der VBB weist den Zugang ab (gesperrt, Kontingent) oder sein
+                // Server ist weg: lieber der bundesweite Fahrplan als gar keiner.
                 journeys = try await motisTransitJourneys(req)
             }
         }
@@ -248,7 +248,7 @@ extension TripPlanner {
         guard source(req) == .vbb else { return try await motisBikeTransitOptions(req) }
         do {
             return try await vbbBikeTransitOptions(req)
-        } catch HafasClient.HafasError.denied {
+        } catch let error as HafasClient.HafasError where error.fallsBackToTransitous {
             return try await motisBikeTransitOptions(req)
         }
     }

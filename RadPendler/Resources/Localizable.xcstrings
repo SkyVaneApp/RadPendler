@@ -4049,6 +4049,17 @@
         }
       }
     },
+    "VBB-Auskunft: nicht erreichbar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VBB service: unreachable"
+          }
+        }
+      }
+    },
     "VBB-Auskunft: unerwartete Antwort": {
       "extractionState": "manual",
       "localizations": {

@@ -22,7 +22,14 @@ enum VbbAccess {
 /// the client block of the open-source `hafas-client` profile — that was never
 /// a published interface, and it is gone from here.
 struct HafasClient {
-    var endpoint = HafasClient.endpoint(on: .now)
+    /// Bei jeder Anfrage neu aus der Uhr: der Planer lebt so lange wie die
+    /// App, und eine, die über Mitternacht im Hintergrund schläft, soll am
+    /// Umstellungstag trotzdem den neuen Server fragen. Tests setzen ihn fest.
+    var endpoint: URL {
+        get { pinnedEndpoint ?? HafasClient.endpoint(on: .now) }
+        set { pinnedEndpoint = newValue }
+    }
+    private var pinnedEndpoint: URL?
     var accessID: String? = VbbAccess.id
     var session: URLSession = .shared
 
@@ -81,12 +88,25 @@ struct HafasClient {
         /// No access id in this build, or the VBB refuses the one it has
         /// (`API_AUTH`, `API_QUOTA`). The planner answers with Transitous then.
         case denied
+        /// Der Server antwortet nicht oder nicht mit HAFAS (abgeschaltet,
+        /// umgezogen, HTTP-Fehler ohne `errorCode`). Auch dann lieber
+        /// Transitous als eine leere Bahnzeile.
+        case unavailable
         case malformed
+
+        /// Zugang abgelehnt oder Server weg: der Planer fragt dann Transitous.
+        var fallsBackToTransitous: Bool {
+            switch self {
+            case .denied, .unavailable: true
+            case .server, .malformed: false
+            }
+        }
 
         var errorDescription: String? {
             switch self {
             case .server(let code, let text): "VBB-Auskunft: \(foreignText(text)) (\(code))"
             case .denied: L("VBB-Auskunft: Zugang abgelehnt")
+            case .unavailable: L("VBB-Auskunft: nicht erreichbar")
             case .malformed: L("VBB-Auskunft: unerwartete Antwort")
             }
         }
@@ -164,8 +184,25 @@ struct HafasClient {
         request.setValue("Bearer \(accessID)", forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         request.setValue(AppIdentity.userAgent, forHTTPHeaderField: "User-Agent")
-        let (data, _) = try await session.data(for: request)
-        return try HafasParser.answer(data)
+        let data: Data, response: URLResponse
+        do {
+            (data, response) = try await session.data(for: request)
+        } catch let error as URLError where !Self.keepsError(error) {
+            throw HafasError.unavailable
+        }
+        do {
+            return try HafasParser.answer(data)
+        } catch HafasError.malformed {
+            // Eine HTML-Fehlerseite oder ein leerer Körper mit 4xx/5xx: der
+            // Dienst ist nicht da, die Antwort ist nicht nur verbogen.
+            let status = (response as? HTTPURLResponse)?.statusCode ?? 200
+            throw (200..<300).contains(status) ? HafasError.malformed : HafasError.unavailable
+        }
+    }
+
+    /// Ohne Netz hilft Transitous auch nicht, und Abbrechen ist kein Ausfall.
+    private static func keepsError(_ error: URLError) -> Bool {
+        [.cancelled, .notConnectedToInternet, .dataNotAllowed].contains(error.code)
     }
 }
 
@@ -271,7 +308,9 @@ enum HafasParser {
     /// The JSON object of an answer. An error arrives as an object with
     /// `errorCode` — sometimes with HTTP 400, sometimes with 200.
     static func answer(_ data: Data) throws -> [String: Any] {
-        guard let root = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+        // Kein JSON (HTML-Fehlerseite, leerer Körper) ist `.malformed`, nicht
+        // ein roher Cocoa-Fehler: erst so erkennt `call` am Status den Ausfall.
+        guard let root = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { // swiftlint:disable:this naked_try_optional
             throw HafasClient.HafasError.malformed
         }
         if let code = root["errorCode"] as? String {

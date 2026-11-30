@@ -1,5 +1,14 @@
 # Changelog
 
+## Unveröffentlicht (für das nächste Release)
+
+- **VBB-Server-Wechsel auch ohne Neustart:** welcher VBB-Server gefragt wird, entscheidet jetzt jede Anfrage neu.
+  Bisher stand er fest, sobald die App startete — eine App, die über den Umstellungstag (30.11.2026) im
+  Hintergrund schlief, fragte bis zum nächsten Start weiter den alten.
+- **Transitous springt ein, wenn der VBB-Server weg ist:** ist der Server nicht zu erreichen oder antwortet er mit
+  einer Fehlerseite statt einer Auskunft, plant die App Bahn und Rad + Bahn mit Transitous, so wie bisher schon bei
+  abgelehntem Zugang. Ohne Netz bleibt es bei der Meldung „kein Netz“.
+
 ## 1.28.1 (Build 69) — Support- und Datenschutzadressen auf skyvane.app, Kontakt info@skyvane.app
 
 - Links in den Einstellungen (Support, Datenschutz), Weitersagen-Ersatzlink, Store-Felder und die Seiten unter `appstore/pages/` zeigen auf `https://skyvane.app/radpendler-app/` bzw. `-privacy/`, Kontakt `info@skyvane.app`. `veroeffentlichen.sh` ist stillgelegt (Seiten jetzt per `SkyVane/tools/seiten.sh`).

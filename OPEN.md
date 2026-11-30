@@ -23,6 +23,12 @@ Hochgeladen auf Ansage mit `SKIP_ROUTES=1`, weil Overpass überlastet war (27–
 - Prüfliste neu veröffentlichen (neuer Punkt `o16`), Gerätetest Rückweg über den Kreisverkehr.
 - „Was ist neu (1.27/1.28)“ in `appstore/metadata.md` fehlt (`/whatsnew`), erst zur Einreichung nötig.
 
+## Für das nächste Release bereit (30.11.2026)
+
+- VBB-Server je Anfrage aus der Uhr, Rückfall auf Transitous bei totem Server (CHANGELOG „Unveröffentlicht“).
+  Committet, nicht hochgeladen. Bis dahin gilt für Build 69: App, die seit vor dem 30.11. im Speicher lag,
+  einmal beenden. Offen, klein: Quellenangabe in den Einstellungen nennt noch `fahrinfo.vbb.de`.
+
 ## Ideen, nicht angefangen
 
 - OSM-Daten korrigieren (`oneway=yes` am Ringradweg), falls er wirklich nur eine Richtung hat — seine

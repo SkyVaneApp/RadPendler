@@ -144,6 +144,52 @@ final class HafasParserTests: XCTestCase {
         XCTAssertEqual(HafasClient.endpoint(on: berlin("2027-03-01", "08:00:00")), HafasClient.cloudEndpoint)
     }
 
+    /// Der Planer lebt so lange wie die App: der Server kommt bei jeder Anfrage
+    /// neu aus der Uhr, damit eine App, die über Mitternacht schläft, am
+    /// Umstellungstag nicht beim alten bleibt. Festgesetzt bleibt er fest.
+    func testEndpointFollowsTheClockUnlessPinned() {
+        var client = HafasClient()
+        XCTAssertEqual(client.endpoint, HafasClient.endpoint(on: .now))
+        client.endpoint = HafasClient.legacyEndpoint
+        XCTAssertEqual(client.endpoint, HafasClient.legacyEndpoint)
+    }
+
+    /// Ein abgeschalteter oder umgezogener Server ist kein „keine Verbindung“:
+    /// Host weg und HTML-Fehlerseite werden `.unavailable`, das auf Transitous
+    /// umleitet. Ohne Netz und eine echte HAFAS-Fehlerantwort bleiben, was sie sind.
+    func testDeadServerFallsBackButOfflineDoesNot() async throws {
+        let there = HafasClient.Location.address(name: "Ziel", coordinate: .init(latitude: 52.4213, longitude: 13.1794))
+        func outcome(_ reply: CannedProtocol.Reply) async -> Error? {
+            CannedProtocol.reply = reply
+            let config = URLSessionConfiguration.ephemeral
+            config.protocolClasses = [CannedProtocol.self]
+            var client = HafasClient()
+            client.session = URLSession(configuration: config)
+            client.endpoint = HafasClient.legacyEndpoint
+            client.accessID = "x"
+            do {
+                _ = try await client.journeys(from: .station(lid: "900100003"), to: there,
+                                              departing: .now, bikeCarriage: false)
+                return nil
+            } catch { return error }
+        }
+        for reply: CannedProtocol.Reply in [.fail(.cannotFindHost), .fail(.cannotConnectToHost), .fail(.timedOut),
+                                            .http(404, "<html>Not Found</html>"), .http(503, "")] {
+            let error = await outcome(reply)
+            guard let hafas = error as? HafasClient.HafasError, case .unavailable = hafas else {
+                return XCTFail("\(reply): \(String(describing: error))")
+            }
+            XCTAssertTrue(hafas.fallsBackToTransitous)
+        }
+        let offline = await outcome(.fail(.notConnectedToInternet))
+        XCTAssertEqual((offline as? URLError)?.code, .notConnectedToInternet)
+        let quota = await outcome(.http(400, #"{"errorCode":"API_QUOTA","errorText":"x"}"#))
+        guard case HafasClient.HafasError.denied = try XCTUnwrap(quota) else { return XCTFail("\(String(describing: quota))") }
+        let broken = await outcome(.http(200, "kein json"))
+        guard case HafasClient.HafasError.malformed = try XCTUnwrap(broken) else { return XCTFail("\(String(describing: broken))") }
+        XCTAssertFalse(HafasClient.HafasError.malformed.fallsBackToTransitous)
+    }
+
     /// Mastscharf: sechs Masten heißen „S+U Alexanderplatz Bhf", gefragt und
     /// verglichen wird aber der Haltestellenbereich 900100003.
     func testMastsCollapseIntoTheirStopArea() throws {
@@ -205,6 +251,27 @@ final class RecordingProtocol: URLProtocol {
     override func startLoading() {
         Self.seen = request
         client?.urlProtocol(self, didFailWithError: URLError(.notConnectedToInternet))
+    }
+    override func stopLoading() {}
+}
+
+/// Antwortet mit einem festen Fehler oder einer festen HTTP-Antwort.
+final class CannedProtocol: URLProtocol {
+    enum Reply { case fail(URLError.Code), http(Int, String) }
+    nonisolated(unsafe) static var reply: Reply = .fail(.cannotFindHost)
+
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func startLoading() {
+        switch Self.reply {
+        case .fail(let code):
+            client?.urlProtocol(self, didFailWithError: URLError(code))
+        case .http(let status, let body):
+            let response = HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!
+            client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+            client?.urlProtocol(self, didLoad: Data(body.utf8))
+            client?.urlProtocolDidFinishLoading(self)
+        }
     }
     override func stopLoading() {}
 }
