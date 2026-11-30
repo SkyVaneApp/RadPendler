@@ -63,7 +63,9 @@ custom_rules:
     name: "Stummes try?"
     # Wartezeiten dürfen: ein abgebrochenes Warten ist kein Fehler.
     regex: 'try\?(?!\s+await\s+Task\.sleep)'
-    excluded: '.*Tests/.*'
+    # StartPing.swift ist die unveränderte Cockpit-Vorlage (SkyVaneApp/cockpit):
+    # ihre try? sind gewollte Rückfälle — ohne Netz eben kein Ping.
+    excluded: '.*Tests/.*|.*/StartPing\.swift'
     match_kinds:
       - keyword
     message: "Ein Fehler, den niemand sieht. Log.attempt(\"was\") { try … } bzw. await Log.attemptAsync — oder, wenn der Rückfall gewollt ist, mit Begründung: // swiftlint:disable:this naked_try_optional"

@@ -370,6 +370,7 @@ struct SettingsView: View {
     @Environment(AppSettings.self) private var settings
     @State private var notifications: Alarm.Permission = .unknown
     @State private var sharing = false
+    @AppStorage(StartPing.enabledKey) private var startPing = true
 
     var body: some View {
         @Bindable var settings = settings
@@ -433,6 +434,13 @@ struct SettingsView: View {
                     Text(L("Hilfe und Rechtliches"))
                 } footer: {
                     Hint(L("Fragen, Fehler und Vorschläge gehen über die Support-Seite. Dort steht auch, was dabei hilft: Gerät, Version, Strecke und was die App gezeigt hat."))
+                }
+                Section {
+                    Toggle(L("Anonyme Nutzungsstatistik"), isOn: $startPing)
+                } header: {
+                    Text(L("Datenschutz"))
+                } footer: {
+                    Hint(L("Zählt App-Starts mit einer zufälligen Kennung – ohne Standort, ohne Inhalte."))
                 }
                 Section {
                     Text("Version \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?") (\(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?"))")

@@ -25,6 +25,8 @@ struct RadPendlerApp: App {
         WatchLink.shared.start()
         // Der eine Hinweis auf den Doppeltipp (`QuickCommuteTip`).
         Log.attempt("Hinweise einrichten") { try Tips.configure() }
+        // Startzähler fürs SkyVane-Cockpit; Debug und Simulator melden nichts.
+        StartPing.send(app: "radpendler-ios")
     }
 
     var body: some Scene {

@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht (für das nächste Release)
 
+- Anonyme Nutzungsstatistik (App-Starts, abschaltbar in den Einstellungen)
 - **VBB-Server-Wechsel auch ohne Neustart:** welcher VBB-Server gefragt wird, entscheidet jetzt jede Anfrage neu.
   Bisher stand er fest, sobald die App startete — eine App, die über den Umstellungstag (30.11.2026) im
   Hintergrund schlief, fragte bis zum nächsten Start weiter den alten.

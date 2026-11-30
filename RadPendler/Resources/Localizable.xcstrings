@@ -6006,6 +6006,28 @@
           }
         }
       }
+    },
+    "Anonyme Nutzungsstatistik": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anonymous usage statistics"
+          }
+        }
+      }
+    },
+    "Zählt App-Starts mit einer zufälligen Kennung – ohne Standort, ohne Inhalte.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Counts app launches with a random ID – no location, no content."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

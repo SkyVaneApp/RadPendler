@@ -2,7 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <!-- Kein Tracking: die App hat keine Analytik, kein Crash-SDK, keine
+    <!-- Kein Tracking: die App hat nur den anonymen Startzähler, kein Crash-SDK, keine
          Werbung, und sie verknüpft nichts mit Daten anderer Anbieter. -->
     <key>NSPrivacyTracking</key>
     <false/>
@@ -26,6 +26,20 @@
             <key>NSPrivacyCollectedDataTypePurposes</key>
             <array>
                 <string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+            </array>
+        </dict>
+        <!-- Startzähler (StartPing.swift): je Start eine zufällige Kennung,
+             Version und Kanal an stats.skyvane.app; abschaltbar. -->
+        <dict>
+            <key>NSPrivacyCollectedDataType</key>
+            <string>NSPrivacyCollectedDataTypeProductInteraction</string>
+            <key>NSPrivacyCollectedDataTypeLinked</key>
+            <false/>
+            <key>NSPrivacyCollectedDataTypeTracking</key>
+            <false/>
+            <key>NSPrivacyCollectedDataTypePurposes</key>
+            <array>
+                <string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
             </array>
         </dict>
     </array>
