@@ -4,8 +4,10 @@ import SwiftUI
 /// Die ganze Route im Kleinen, unten links auf dem Fahrtbildschirm: die große
 /// Karte folgt dem Fahrer und zeigt die nächsten paar hundert Meter — wo man
 /// auf dem ganzen Weg ist, sieht man dort nicht. Ein Tipp schaltet weiter:
-/// ganze Route → doppelt so nah, um den Fahrer → aus (Nutzer, 12.10.2026);
-/// die Wahl bleibt über die Fahrt hinaus.
+/// normal → größer → aus (Nutzer, 03.12.2026; bis 1.29 statt „größer“
+/// „doppelt so nah, um den Fahrer“ — auf daumengroßer Fläche war das Radar
+/// dann kaum zu lesen). Immer die ganze Route; die Wahl bleibt über die
+/// Fahrt hinaus.
 ///
 /// Eigene Ansicht, damit die Ortung je Sekunde nur dieses Kärtchen neu
 /// aufbaut. Nach Norden, ohne Gesten, ohne Tempofarben: es ist ein Lageplan —
@@ -22,8 +24,9 @@ struct RideOverview: View {
     enum Mode: String, CaseIterable {
         /// Die ganze Route.
         case route
-        /// Doppelt so nah, mit dem Fahrer in der Mitte.
-        case near
+        /// Die ganze Route, auf größerer Fläche — Radar und Rest der Strecke
+        /// lesbar, ohne die Fahrtkarte aufzugeben.
+        case large
         /// Nur der Knopf.
         case off
 
@@ -35,7 +38,7 @@ struct RideOverview: View {
         var title: String {
             switch self {
             case .route: L("ganze Route")
-            case .near: L("doppelt so nah")
+            case .large: L("größer")
             case .off: L("aus")
             }
         }
@@ -69,10 +72,10 @@ struct RideOverview: View {
 
     private func map(_ route: [CLLocationCoordinate2D], ridden: [CLLocationCoordinate2D],
                      here: CLLocationCoordinate2D?) -> some View {
-        OverviewMap(route: route, ridden: ridden, here: here, rect: rect(), radar: radar, follows: mode == .near)
+        OverviewMap(route: route, ridden: ridden, here: here, rect: rect(), radar: radar, follows: false)
             // Der Tipp gehört dem Knopf darum, nicht der Karte.
             .allowsHitTesting(false)
-            .frame(width: side, height: side)
+            .frame(width: edge, height: edge)
             .clipShape(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous).stroke(.white.opacity(0.7), lineWidth: 1))
             .shadow(color: .black.opacity(0.25), radius: 6, y: 2)
@@ -109,9 +112,12 @@ struct RideOverview: View {
     private func rect() -> MKMapRect? {
         let whole = Self.whole(original: tracker.originalRoute, planned: tracker.plannedRoute,
                                ridden: tracker.meter.points.first?.coordinate, here: tracker.here)
-        guard let rect = Self.rect(around: whole) else { return nil }
-        return mode == .near ? Self.zoomed(rect, on: tracker.here) : rect
+        return Self.rect(around: whole)
     }
+
+    /// Kantenlänge auf dem Bildschirm: größer heißt gut anderthalbmal so groß.
+    private var edge: CGFloat { mode == .large ? (side * Self.largeFactor).rounded() : side }
+    static let largeFactor: CGFloat = 1.7
 
     /// Alles, was ins Bild muss: die ursprüngliche Linie, die jetzt gültige,
     /// wo die Aufzeichnung begann und wo der Fahrer ist.

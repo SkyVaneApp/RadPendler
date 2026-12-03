@@ -1,5 +1,16 @@
 # Changelog
 
+## Unveröffentlicht
+
+- **Pendel-Knopf breiter:** der Knopf mit Haus und Fahne rechts neben den Adressen ist jetzt eine breite Kapsel statt
+  eines kleinen Kreises — ein knapp danebengegangener Tipp öffnet nicht mehr die Adresssuche.
+- **Übersichtskarte während der Fahrt:** Tippen schaltet normal → größer → aus (statt „doppelt so nah“). Immer die
+  ganze Route mit Regenradar.
+- **Reststrecke oben rechts:** neben der Restzeit steht während der Fahrt, wie viele Kilometer es noch sind.
+- **YouTube bei Fahrtbeginn** (Einstellungen → Fahrt, aus ab Werk): ein Link aus YouTube (Video, Playlist,
+  Livestream) spielt beim Start der Fahrt in einem kleinen, verschiebbaren Fenster über der Karte und macht dort
+  weiter, wo es zuletzt aufgehört hat. Nur solange die App vorne ist.
+
 ## 1.29 (Build 70) (für das nächste Release)
 
 - Anonyme Nutzungsstatistik (App-Starts, abschaltbar in den Einstellungen)

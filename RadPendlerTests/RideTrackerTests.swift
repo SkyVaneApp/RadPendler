@@ -448,8 +448,8 @@ final class RideTrackerTests: XCTestCase {
         let sparse = RideOverview.sparse(long)
         XCTAssertLessThanOrEqual(sparse.count, 152)
         XCTAssertEqual(sparse.last?.longitude, long.last?.lon)
-        XCTAssertEqual(RideOverview.Mode.route.next, .near)
-        XCTAssertEqual(RideOverview.Mode.near.next, .off)
+        XCTAssertEqual(RideOverview.Mode.route.next, .large)
+        XCTAssertEqual(RideOverview.Mode.large.next, .off)
         XCTAssertEqual(RideOverview.Mode.off.next, .route)
     }
 

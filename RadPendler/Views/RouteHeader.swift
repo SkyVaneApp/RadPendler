@@ -99,14 +99,17 @@ struct RouteHeader: View {
     /// dem Telefon ging meist die Adresssuche auf, weil der erste Tipp allein
     /// zählte (Nutzer, 03.10.2026: „geht nicht/selten … klar Position finden
     /// und markieren“). Jetzt ist es ein Knopf mit Haus und Koffer, gleich
-    /// über dem Tauschen.
+    /// über dem Tauschen. Seit 1.30 breit statt rund (Nutzer, 03.12.2026):
+    /// ein Kreis von 32 Punkten neben zwei Adresszeilen, die jeden Tipp
+    /// nehmen, wurde zu oft verfehlt — und dann ging die Suche auf.
     private var commuteButton: some View {
         Button(action: onQuickCommute) {
             Image(systemName: "house.and.flag.fill")
-                .font(.system(size: 13, weight: .bold))
+                .font(.system(size: 15, weight: .bold))
                 .foregroundStyle(.white)
-                .frame(width: 32, height: 32)
-                .background(Theme.gradient(Theme.accent), in: Circle())
+                .frame(width: 58, height: 36)
+                .background(Theme.gradient(Theme.accent), in: Capsule())
+                .contentShape(Capsule())
         }
         .accessibilityLabel(L("Pendelstrecke einsetzen"))
         .popoverTip(QuickCommuteTip(), arrowEdge: .top)

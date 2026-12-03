@@ -3158,17 +3158,6 @@
         }
       }
     },
-    "Noch %@, Ankunft %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ to go, arriving %@"
-          }
-        }
-      }
-    },
     "Noch ein Schritt": {
       "extractionState": "manual",
       "localizations": {
@@ -5138,17 +5127,6 @@
         }
       }
     },
-    "doppelt so nah": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "twice as close"
-          }
-        }
-      }
-    },
     "dort, wo du gerade bist": {
       "extractionState": "manual",
       "localizations": {
@@ -6498,6 +6476,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "Counts app launches with a random ID – no location, no content."
+          }
+        }
+      }
+    },
+    "größer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "larger"
+          }
+        }
+      }
+    },
+    "Noch %@, %@, Ankunft %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ to go, %@, arriving %@"
+          }
+        }
+      }
+    },
+    "Video schließen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close video"
+          }
+        }
+      }
+    },
+    "YouTube bei Fahrtbeginn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube when a ride starts"
+          }
+        }
+      }
+    },
+    "YouTube-Link": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube link"
+          }
+        }
+      }
+    },
+    "Kein YouTube-Link.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not a YouTube link."
+          }
+        }
+      }
+    },
+    "Video, Playlist oder Livestream: Link aus YouTube teilen und hier einsetzen. Spielt klein über der Fahrtkarte und macht dort weiter, wo es aufgehört hat — solange die App vorne ist.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video, playlist or live stream: share the link from YouTube and paste it here. Plays small over the ride map and picks up where it stopped — while the app is in front."
+          }
+        }
+      }
+    },
+    "Spielt klein über der Fahrtkarte und macht dort weiter, wo es aufgehört hat — solange die App vorne ist.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plays small over the ride map and picks up where it stopped — while the app is in front."
           }
         }
       }

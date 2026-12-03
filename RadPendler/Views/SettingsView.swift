@@ -375,6 +375,9 @@ struct SettingsView: View {
     @State private var notifications: Alarm.Permission = .unknown
     @State private var sharing = false
     @AppStorage(StartPing.enabledKey) private var startPing = true
+    @AppStorage(RideVideo.onKey) private var videoOn = false
+    @AppStorage(RideVideo.linkKey) private var videoLink = ""
+    @AppStorage(RideVideo.positionKey) private var videoPosition = 0.0
 
     var body: some View {
         @Bindable var settings = settings
@@ -387,6 +390,27 @@ struct SettingsView: View {
                     }
                     .onChange(of: settings.orientation) { settings.orientation.apply() }
                     Toggle(L("Töne bei Start, Ende und Abbiegungen"), isOn: $settings.rideSounds)
+                    Toggle(L("YouTube bei Fahrtbeginn"), isOn: $videoOn)
+                    if videoOn {
+                        HStack {
+                            TextField(L("YouTube-Link"), text: $videoLink)
+                                .keyboardType(.URL)
+                                .textInputAutocapitalization(.never)
+                                .autocorrectionDisabled()
+                            PasteButton(payloadType: String.self) { strings in
+                                if let first = strings.first { videoLink = first }
+                            }
+                            .labelStyle(.iconOnly)
+                            .buttonBorderShape(.capsule)
+                        }
+                        // Ein neues Programm fängt vorn an (oder dort, wo der Link sagt).
+                        .onChange(of: videoLink) { videoPosition = 0 }
+                        Text(videoLink.isEmpty ? L("Video, Playlist oder Livestream: Link aus YouTube teilen und hier einsetzen. Spielt klein über der Fahrtkarte und macht dort weiter, wo es aufgehört hat — solange die App vorne ist.")
+                             : RideVideo.parse(videoLink) == nil ? L("Kein YouTube-Link.")
+                             : L("Spielt klein über der Fahrtkarte und macht dort weiter, wo es aufgehört hat — solange die App vorne ist."))
+                            .font(.footnote)
+                            .foregroundStyle(!videoLink.isEmpty && RideVideo.parse(videoLink) == nil ? Color.orange : .secondary)
+                    }
                     Picker(L("Von selbst anhalten nach"), selection: $settings.autoPauseMinutes) {
                         Text(L("aus")).tag(0.0)
                         ForEach([1.0, 2.0, 3.0, 5.0, 10.0], id: \.self) { m in
