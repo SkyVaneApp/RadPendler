@@ -1,6 +1,22 @@
-# RadPendler — offen (Stand 24.11.2026)
+# RadPendler — offen (Stand 03.12.2026, nach Fahrt-Umbau YouTube/Reststrecke, Commit db50594)
 
 Gesamtstand und Prüfliste: `HANDOVER.md`. Hier nur, was gerade in der Schwebe ist.
+
+## Unveröffentlicht seit 1.29 (70) — 03.12.2026, `db50594`
+
+- Pendel-Knopf breit (Kapsel 58×36), Übersicht während der Fahrt normal → größer (×1,7) → aus, Reststrecke in der
+  Ankunftspille, YouTube bei Fahrtbeginn (`RideVideo.swift`, Einstellungen → Fahrt). `./dev check` grün.
+- **Auf dem Gerät prüfen:** `r11` (YouTube: spielt ohne Tippen? kein Fehler 152/153 des eingebetteten Players?
+  Abbiegetöne parallel?) und `r12` (größere Übersicht im Querformat — passt sie unter die Knöpfe?). Im Browser
+  nicht nachweisbar (headless blieb der Player „unstarted“), im Simulator nicht angesehen.
+- Prüfliste neu veröffentlichen: das Artefakt `1cPcVH6bKB63rFqTYmGCLk` ist für die Artefakt-Werkzeuge dieser
+  Sitzung nicht auffindbar („not found“) — von ihm prüfen lassen bzw. neu anlegen.
+- Bekannte Grenzen: Video nur, solange die App vorne ist (Webplayer schweigt im Hintergrund); „zuletzt gesehen“
+  heißt in RadPendler zuletzt gespielt, die YouTube-App gibt ihren Verlauf nicht heraus. Fensterposition gilt
+  nur für die laufende Fahrt. `RideOverview.zoomed` wird nur noch von Tests benutzt.
+- Wetter auf der großen Fahrtkarte: absichtlich nicht (Radar zu grob bei Kreuzungszoom), er hat zugestimmt.
+
+**Nächster Schritt:** Gerätetest r11/r12; danach auf Ansage TestFlight 1.30.
 
 ## 1.27 (67) in TestFlight (15.11.2026)
 
