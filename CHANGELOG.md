@@ -1,6 +1,6 @@
 # Changelog
 
-## Unveröffentlicht
+## 1.30 (Build 71)
 
 - **Pendel-Knopf breiter:** der Knopf mit Haus und Fahne rechts neben den Adressen ist jetzt eine breite Kapsel statt
   eines kleinen Kreises — ein knapp danebengegangener Tipp öffnet nicht mehr die Adresssuche.
