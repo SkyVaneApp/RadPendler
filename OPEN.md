@@ -1,8 +1,13 @@
-# RadPendler — offen (Stand 03.12.2026, nach Fahrt-Umbau YouTube/Reststrecke, Commit db50594)
+# RadPendler — offen (Stand 04.12.2026, 1.30 (71) in TestFlight, Commit c8e412e)
 
 Gesamtstand und Prüfliste: `HANDOVER.md`. Hier nur, was gerade in der Schwebe ist.
 
-## Unveröffentlicht seit 1.29 (70) — 03.12.2026, `db50594`
+## 1.30 (71) in TestFlight — 04.12.2026, `c8e412e`
+
+Hochgeladen auf Ansage vor dem Gerätetest r11/r12. release-check GO, `./dev rules`/`./dev routes` grün, 458 Tests.
+Erster Versuch scheiterte an BRouter-Drosselung („Please, retry later!“) nach zwei Routenläufen in Folge — nach
+2 min Pause durch. Release-check-Hinweis: YouTube-Player schickt die Geräte-IP an Google → vor der Store-Einreichung
+Datenschutzseite und -Fragebogen prüfen. „Was ist neu (1.30)“ fehlt noch (`/whatsnew`).
 
 - Pendel-Knopf breit (Kapsel 58×36), Übersicht während der Fahrt normal → größer (×1,7) → aus, Reststrecke in der
   Ankunftspille, YouTube bei Fahrtbeginn (`RideVideo.swift`, Einstellungen → Fahrt). `./dev check` grün.
@@ -16,7 +21,7 @@ Gesamtstand und Prüfliste: `HANDOVER.md`. Hier nur, was gerade in der Schwebe i
   nur für die laufende Fahrt. `RideOverview.zoomed` wird nur noch von Tests benutzt.
 - Wetter auf der großen Fahrtkarte: absichtlich nicht (Radar zu grob bei Kreuzungszoom), er hat zugestimmt.
 
-**Nächster Schritt:** Gerätetest r11/r12; danach auf Ansage TestFlight 1.30.
+**Nächster Schritt:** Gerätetest r11/r12 mit Build 71.
 
 ## 1.27 (67) in TestFlight (15.11.2026)
 
