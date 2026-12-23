@@ -1,5 +1,14 @@
 # Changelog
 
+## Unveröffentlicht — YouTube ausgebaut
+
+1.31, minor (Funktion fällt weg).
+
+- **„YouTube bei Fahrtbeginn“ entfernt** (kam mit 1.30): der eingebettete Player lief auf dem Gerät nicht zuverlässig
+  und schickte schon beim Laden die IP-Adresse des Geräts an Google. Schalter und Link-Feld in den Einstellungen,
+  das Videofenster auf der Fahrtkarte, der Player (`RideVideo.swift`, WebKit) und seine Tests sind raus. Ein früher
+  gespeicherter Link bleibt ungenutzt im Gerät liegen und wird nicht mehr gelesen.
+
 ## 1.30 (Build 71)
 
 - **Pendel-Knopf breiter:** der Knopf mit Haus und Fahne rechts neben den Adressen ist jetzt eine breite Kapsel statt

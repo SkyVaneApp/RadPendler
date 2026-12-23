@@ -37,11 +37,6 @@ struct RideTrackingView: View {
     static let recenterAfter: Duration = .seconds(30)
     /// Wie viel der Kasten unten zeigt — ein Tipp darauf schaltet weiter.
     @AppStorage("ridePanelDetail") private var detail = PanelDetail.full
-    /// YouTube im kleinen Fenster (`RideVideo`): an in den Einstellungen,
-    /// zu für den Rest dieser Fahrt mit dem Kreuz.
-    @AppStorage(RideVideo.onKey) private var videoOn = false
-    @AppStorage(RideVideo.linkKey) private var videoLink = ""
-    @State private var videoClosed = false
 
     /// Alles, das Nötigste, die Hälfte (Nutzer, 12.10.2026). Am Lenker reichen
     /// drei Zahlen, und die Karte bekommt den Platz; an der Ampel will man
@@ -107,21 +102,10 @@ struct RideTrackingView: View {
                     panel.frame(width: 260)
                 }
                 .padding(10)
-                // Quer unten in der Mitte: links die Übersicht, rechts die
-                // Zahlen, dazwischen ist Platz.
-                if showsVideo {
-                    videoCard
-                        .padding(.bottom, 10)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
-                }
             } else {
                 VStack(spacing: 8) {
                     banner
-                    // Hochkant oben rechts, auf der Höhe der Knöpfe.
-                    HStack(alignment: .top, spacing: 8) {
-                        controls(settings: $settings.rideOrientation)
-                        if showsVideo { videoCard }
-                    }
+                    controls(settings: $settings.rideOrientation)
                     Spacer(minLength: 0)
                     RideOverview(side: 132)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -316,15 +300,6 @@ struct RideTrackingView: View {
                 if side <= 0 { Spacer(minLength: 0) }
             }
         }
-    }
-
-    private var showsVideo: Bool {
-        videoOn && !videoClosed && RideVideo.parse(videoLink) != nil
-    }
-
-    private var videoCard: some View {
-        RideVideoCard { withAnimation(.snappy(duration: 0.2)) { videoClosed = true } }
-            .transition(.opacity)
     }
 
     private func controls(settings orientation: Binding<OrientationLock>) -> some View {

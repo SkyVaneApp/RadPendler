@@ -2,6 +2,12 @@
 
 Gesamtstand und Prüfliste: `HANDOVER.md`. Hier nur, was gerade in der Schwebe ist.
 
+## 23.12.2026 — YouTube ausgebaut (1.31, nicht hochgeladen)
+
+Der eingebettete YouTube-Player aus 1.30 ist wieder raus (`RideVideo.swift`, Tests, Einstellung, Videofenster,
+Texte, Prüflistenpunkt r11, ⚠-Hinweis in `appstore/metadata.md`). Damit entfällt der Datenschutz-Vorbehalt zu Google;
+Datenschutzseite und Fragebogen brauchen dafür nichts mehr. r11 unten ist erledigt, r12 bleibt.
+
 ## 1.30 (71) in TestFlight — 04.12.2026, `c8e412e`
 
 Hochgeladen auf Ansage vor dem Gerätetest r11/r12. release-check GO, `./dev rules`/`./dev routes` grün, 458 Tests.

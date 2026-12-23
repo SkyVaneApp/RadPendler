@@ -94,7 +94,7 @@ https://skyvane.app/radpendler-app/#support
 https://skyvane.app/radpendler/
 
 ### Version  [151]
-1.26  ⚠ offen: neueste Fassung mit Store-Texten. Im Store steht 1.28.1, `main` bei 1.30 (71); „Was ist neu“ für 1.27–1.30 fehlt noch (`/whatsnew 1.30`)
+1.26  ⚠ offen: neueste Fassung mit Store-Texten. Im Store steht 1.28.1, `main` bei 1.31 (71); „Was ist neu“ für 1.27–1.31 fehlt noch (`/whatsnew 1.31`)
 
 ### Copyright  [9]
 © 2026 AK
@@ -114,8 +114,8 @@ Primär: Navigation · Sekundär: Reisen  ⚠ offen: der iTunes-Lookup (23.12.20
 ### Datenschutz-URL  [39]
 https://skyvane.app/radpendler-privacy/
 
-### Datentypen  [477]
-Standort → Genauer Standort · Zweck App-Funktionalität · nicht mit dir verknüpft · kein Tracking. Nutzungsdaten → Produktinteraktion · Zweck Analysen · nicht verknüpft · kein Tracking (StartPing, seit 1.29). Alles andere: nicht erhoben. Gleichlautend mit `PrivacyInfo.xcprivacy`. ⚠ offen: seit 1.30 spielt ein eingebetteter YouTube-Player (nur wenn ein Link gesetzt ist) und schickt die Geräte-IP an Google – Fragebogen und Datenschutzseite vor der Einreichung von 1.30 prüfen.
+### Datentypen  [279]
+Standort → Genauer Standort · Zweck App-Funktionalität · nicht mit dir verknüpft · kein Tracking. Nutzungsdaten → Produktinteraktion · Zweck Analysen · nicht verknüpft · kein Tracking (StartPing, seit 1.29). Alles andere: nicht erhoben. Gleichlautend mit `PrivacyInfo.xcprivacy`.
 
 ### Verfügbarkeit  [144]
 Kostenlos · alle Länder und Regionen · iPhone, iPad und Apple Watch · Mac mit Apple-Chip / Vision Pro: ⚠ offen (nicht in der Datei festgehalten)
@@ -204,7 +204,7 @@ https://skyvane.app/radpendler-app/#support
 https://skyvane.app/radpendler/
 
 ### Version  [150]
-1.26  ⚠ open: newest version with store texts. The store has 1.28.1, `main` is at 1.30 (71); What's New for 1.27–1.30 still missing (`/whatsnew 1.30`)
+1.26  ⚠ open: newest version with store texts. The store has 1.28.1, `main` is at 1.31 (71); What's New for 1.27–1.31 still missing (`/whatsnew 1.31`)
 
 ### Copyright  [9]
 © 2026 AK
@@ -234,8 +234,8 @@ Primary: Navigation · Secondary: Travel  ⚠ open: iTunes lookup (23.12.2026) s
 ### Privacy policy URL  [39]
 https://skyvane.app/radpendler-privacy/
 
-### Data types (App-Datenschutz)  [394]
-Location → Precise Location · purpose App Functionality · not linked to you · no tracking. Usage Data → Product Interaction · purpose Analytics · not linked · no tracking (StartPing, since 1.29). Everything else: not collected. Matches `PrivacyInfo.xcprivacy`. ⚠ open: since 1.30 an embedded YouTube player (only when a link is set) sends the device IP to Google – check before submitting 1.30.
+### Data types (App-Datenschutz)  [260]
+Location → Precise Location · purpose App Functionality · not linked to you · no tracking. Usage Data → Product Interaction · purpose Analytics · not linked · no tracking (StartPing, since 1.29). Everything else: not collected. Matches `PrivacyInfo.xcprivacy`.
 
 ### Availability  [124]
 Free · all countries and regions · iPhone, iPad and Apple Watch · Mac with Apple silicon / Vision Pro: ⚠ open (not recorded)
