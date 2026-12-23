@@ -1,4 +1,252 @@
-# RadPendler — App-Store-Metadaten
+# RadPendler — App Store Connect: aktuelle Einreichung
+
+Oben steht nur, was für die **aktuelle** Version eingetragen wird — immer dieselben Felder, erst Deutsch, dann
+Englisch. Ältere Fassungen und Hintergrund stehen unten unter **ARCHIV** und werden nicht eingetragen.
+Zeichengrenzen in Klammern; `/storepaket` baut daraus `build/storepaket-<version>/`.
+
+
+==============================================================================
+## DEUTSCH (de-DE)
+==============================================================================
+
+### Name (30)  [10]
+RadPendler
+
+### Untertitel (30)  [29]
+Pendeln: Rad, Bahn oder Auto?
+
+### Werbetext (170)  [159]
+Vier Wege zur Arbeit nebeneinander: Rad, Rad + Bahn, Auto, Bus & Bahn. Mit Ampeln auf der Strecke, Regen je Streckenpunkt und einem Countdown bis zum Losgehen.
+
+### Beschreibung (4000)  [3979]
+```
+Wie kommst du heute zur Arbeit?
+
+RadPendler rechnet dieselbe Strecke auf vier Arten und stellt sie nebeneinander: Rad, Rad und Bahn, Auto, Bus & Bahn. Vier Kästen, vier Fahrzeiten, ein Stern an dem, der heute gewinnt — auf einer Seite.
+
+DIE VIER WEGE
+• Fahrrad in vier Linien: schnellst, kürzest, ruhig (über Fahrradstraßen) und optimal, der Mix daraus. Nach Ampeln und Hauptstraßen bewertet, nie über Kopfsteinpflaster
+• Rad + Bahn: die App sucht sich die Bahnhöfe selbst, radelt hin, fährt mit und radelt weiter
+• Auto: optimal, schnellst, kürzest oder wenig Ampeln — jede Linie, die Apple Karten anbietet, nicht nur die schnellste
+• Bus & Bahn: die Fahrplanverbindung mit Umstiegen, Gleisen und Echtzeit; der Fußweg zur Haltestelle auf echten Wegen, auf Wunsch nur beleuchtet oder mit Leihroller
+
+AMPELN, DIE MITZÄHLEN
+Eine Radzeit ohne Ampeln ist eine Radzeit für ein leeres Land. RadPendler holt Lichtsignalanlagen und Hauptstraßen entlang der Strecke aus OpenStreetMap und zeichnet sie auf die Karte. Fahrzeit = Strecke ÷ Rolltempo + Wartezeit je Ampel — beides von dir einstellbar.
+
+FAHRTEN AUFZEICHNEN, UND DIE APP LERNT DARAUS
+Ein Knopf neben der gewählten Fahrt zeichnet auf, was du wirklich fährst: Strecke, Tempo, jeden Halt, das Höhenprofil und den Untergrund.
+
+Dann rechnet die App mit deinen Zahlen weiter: dein gemessener Schnitt ersetzt die Schätzung, und jede Kreuzung, an der du wirklich standest, kostet beim nächsten Planen, was sie dich gekostet hat.
+
+WAS DER FAHRTMODUS DAFÜR ZEIGT
+Eine Seite, die vom Lenker aus zu lesen ist: das Tempo jetzt, der gefahrene Schnitt neben dem geplanten, die Restzeit mit Ankunftszeit und die Ampeln als „3/18“ samt der Zeit, die du an ihnen gestanden hast. Wer vom Weg abkommt, sieht, wie weit — und bekommt eine neue Route in Fahrtrichtung. „Pause“ für die gewollte Unterbrechung; von selbst hält die Aufzeichnung an, wenn du lange stehst, und läuft weiter, sobald es weitergeht.
+
+REGEN, WO DU FÄHRST
+Nicht „Regenwahrscheinlichkeit 40 %“, sondern Regen an den Punkten deiner Strecke zu den Minuten, an denen du dort bist. Die Radarbilder laufen über der Karte von jetzt bis zwei Stunden voraus, die Positionsmarke wandert mit.
+
+FAHRRADMITNAHME, VON DIR ENTSCHIEDEN
+Kein Fahrplan weiß zuverlässig, ob dein Rad mitdarf. Was der VBB zusichert, steht auf „Rad ja“. Alles andere ist „ungeklärt“ — und wird trotzdem vorgeschlagen, mit dem Hinweis dazu. In den Einstellungen setzt du jede Linie auf ja, nein oder offen.
+
+COUNTDOWN BIS ZUM LOSGEHEN
+Oben rechts läuft die Zeit bis zum Losgehen — Abfahrt minus deiner Rüstzeit, nicht bis zur Abfahrt. Die Warnungen kommen als Mitteilung, auch wenn die App zu ist.
+
+BUNDESWEIT, DEUTSCH UND ENGLISCH
+In Berlin und Brandenburg antwortet der VBB — genauer, und als Einziger sagt er je Zug, ob Räder mitdürfen. Alles darüber hinaus beantwortet Transitous auf dem bundesweiten DELFI-Datensatz. Die Sprache stellst du im Menü um, ohne Neustart.
+
+iPAD UND APPLE WATCH
+Auf dem iPad steht alles nebeneinander: links Adressen, Zeitwahl, die vier Kästen und der Zeitstrahl, rechts die Karte. Auf der Uhr: derselbe Countdown, die Fahrt mit allen Abschnitten, die vier Kategorien zum Umwählen — und was du dort wählst, übernimmt das iPhone.
+
+VORLIEBEN STATT REGELN
+Reihenfolge der Verkehrsmittel, Routenvariante, was ein Umstieg wert ist, ab wieviel Regen das Rad in die Bahn gehört — alles einstellbar, jedes mit bewährter Voreinstellung.
+
+DEINE ADRESSEN BLEIBEN DEINE
+Was du eingibst, bleibt auf deinen Geräten und in deiner eigenen iCloud; es geht an keinen Server dieses Projekts, weil es keinen gibt. Kein Konto, keine Anmeldung, keine Analytik, keine Werbung. Quelloffen (MIT).
+
+Datenquellen: VBB-API des Verkehrsverbunds Berlin-Brandenburg (Fahrplan und Echtzeit in Berlin/Brandenburg), Transitous/MOTIS auf dem DELFI-Datensatz, Apple Karten, BRouter und Overpass auf OpenStreetMap-Daten (© OpenStreetMap-Mitwirkende, ODbL), Deutscher Wetterdienst und Open-Meteo.
+
+Alle Zeiten ohne Gewähr.
+```
+
+### Was ist neu (1.26)  [1818]
+```
+• Bereit für den neuen VBB-Fahrplanserver: Ab dem 30. November findet die App Bus- und Bahnverbindungen über das neue System — ältere Fassungen finden dann für Adressen keine VBB-Verbindung mehr. Bitte aktualisieren.
+• Fußweg zur Haltestelle auf echten Wegen: Der Weg zur ersten Haltestelle und von der letzten zum Ziel wird über Straßen und Wege geplant, nicht mehr als Luftlinie.
+• Neu: „Nur beleuchtete Wege“ — im Dunkeln meidet der Fußweg unbeleuchtete Wege. Wo trotzdem dunkle Meter dabei sind, sagt es die Fahrt.
+• Neu: „Leihroller und -räder zur Haltestelle“ — die App zeigt zusätzlich die beste Verbindung mit Leihroller oder Leihrad, wenn sie früher ankommt, und öffnet das Fahrzeug direkt in der App des Anbieters.
+• Bus & Bahn und Rad + Bahn zeigen ihre Wegeanteile als Balken wie die Radroute: Fußweg, unbeleuchtet, Leihgerät, Rad, Bahn, Bus.
+• Die Pille oben links zeigt das Wetter deiner Strecke: Temperatur und ob und ab wann es regnet. Während der Fahrt stehen dort Uhrzeit, Akku und Wetter.
+• Während der Fahrt zeigt die Übersichtskarte die ganze Strecke, das Regenradar von jetzt und die gefahrene Linie. Pfeil und Karte gleiten flüssig statt zu springen — auch im Auto.
+• Aufgeräumter Fahrtbildschirm: Start und Ziel in zwei Zeilen, verbleibende Kilometer im Kasten, Restzeit und Ankunft größer.
+• Am Ziel angekommen, dreht sich die Richtung sofort für den Rückweg.
+• Start und Ziel zählen nicht mehr als Halt — auch nicht in der Heatmap.
+• „Fahrt beenden?“ sagt, wo die Fahrt bleibt: auf deinen Geräten und in deiner privaten iCloud, und wozu sie hilft.
+• Kurze Stücke Kopfsteinpflaster (bis 200 m) kosten eine sonst gute Radlinie nicht mehr ihren Platz; längere meidet die App weiter.
+• Behoben: Nach einer Wende konnte die Neuplanung ausbleiben und die Route auf der Gegenrichtung stehen bleiben.
+```
+
+### Schlüsselwörter (100)  [99]
+Pendeln,Arbeitsweg,Fahrrad,Radroute,Fahrradmitnahme,Bahn,VBB,ÖPNV,Regenradar,Ampeln,Countdown,Route
+
+### Support-URL  [43]
+https://skyvane.app/radpendler-app/#support
+
+### Marketing-URL  [31]
+https://skyvane.app/radpendler/
+
+### Version  [151]
+1.26  ⚠ offen: neueste Fassung mit Store-Texten. Im Store steht 1.28.1, `main` bei 1.30 (71); „Was ist neu“ für 1.27–1.30 fehlt noch (`/whatsnew 1.30`)
+
+### Copyright  [9]
+© 2026 AK
+
+### Build  [57]
+66 (zu 1.26; Stand im Repo 71, wird beim Upload vergeben)
+
+### Prüfhinweis  [1023]
+Wird auf Englisch eingetragen (EN-Block). Inhalt: 1 Zweck – Pendler (vor allem Deutschland) vergleichen Rad, Rad + Bahn, Auto und Bus & Bahn; die App startet ohne Adressen. 2 Testweg ohne Konto – Start und Ziel wählen (z. B. Alexanderplatz, Berlin → Potsdam Hauptbahnhof), Rad antippen, „Fahrt aufzeichnen“; die drei Hintergrundmodi (Standort nur „Beim Verwenden“, Hinweistöne abschaltbar, Fahrplan-Nachprüfung für die Erinnerung) laufen nur während einer Fahrt. 3 Externe Dienste – Start- und Zielkoordinaten an VBB-API, Transitous, Apple MapKit, BRouter, Overpass, DWD und Open-Meteo; Adressen und Fahrten nur auf dem Gerät und in der eigenen iCloud; seit 1.29 anonymer Startzähler an stats.skyvane.app (abschaltbar, als Produktinteraktion deklariert); keine KI, keine Fremd-SDKs, keine Werbung. 4 Regional – Fahrpläne am vollständigsten in Deutschland, Regenradar nur Deutschland. 5 Rechte – OSM (ODbL), VBB-API mit Zustimmung und eigener Access-ID, DWD, Open-Meteo. Kein Konto, keine Nutzerinhalte, keine Bezahlinhalte.
+
+### Kategorie  [114]
+Primär: Navigation · Sekundär: Reisen  ⚠ offen: der iTunes-Lookup (23.12.2026) meldet als zweite Kategorie „Sport“
+
+### Altersfreigabe  [113]
+4+ (keine anstößigen Inhalte, keine Werbung, keine Käufe, keine Nutzerinhalte, kein uneingeschränkter Webzugriff)
+
+### Datenschutz-URL  [39]
+https://skyvane.app/radpendler-privacy/
+
+### Datentypen  [477]
+Standort → Genauer Standort · Zweck App-Funktionalität · nicht mit dir verknüpft · kein Tracking. Nutzungsdaten → Produktinteraktion · Zweck Analysen · nicht verknüpft · kein Tracking (StartPing, seit 1.29). Alles andere: nicht erhoben. Gleichlautend mit `PrivacyInfo.xcprivacy`. ⚠ offen: seit 1.30 spielt ein eingebetteter YouTube-Player (nur wenn ein Link gesetzt ist) und schickt die Geräte-IP an Google – Fragebogen und Datenschutzseite vor der Einreichung von 1.30 prüfen.
+
+### Verfügbarkeit  [144]
+Kostenlos · alle Länder und Regionen · iPhone, iPad und Apple Watch · Mac mit Apple-Chip / Vision Pro: ⚠ offen (nicht in der Datei festgehalten)
+
+
+
+==============================================================================
+## ENGLISH (en-US)
+==============================================================================
+
+### Name (30)  [10]
+RadPendler
+
+### Subtitle (30)  [26]
+Bike, train or car to work
+
+### Promotional text (170)  [156]
+Four ways to work side by side: bike, bike + train, car, bus & train. With the traffic lights on the route, rain point by point, and a countdown to leaving.
+
+### Description (4000)  [3794]
+```
+How are you getting to work today?
+
+RadPendler works out the same journey four ways and puts them side by side: by bike, by bike and train, by car, and by bus and train. Four boxes, four journey times, a star on the one that wins today. All on one page, no scrolling.
+
+The app was built for one real commute and then made general. It ships with no addresses, works the cycling time out from your rolling speed plus a wait per signalised junction — and says what it does not know instead of guessing.
+
+THE FOUR WAYS
+• Bike, in four lines: fastest, shortest, quiet — along cycle streets and side streets — and balanced, the mix of all three. From several BRouter profiles, scored on traffic lights, main roads and cycle streets; every one of them avoids cobblestones
+• Bike + train: the app finds the stations itself, rides there, takes the train, rides on
+• Car: best, fastest, shortest or fewest lights — every line Apple Maps offers, not only the quickest
+• Bus and train: the plain timetable connection, with changes, platforms and real-time data as far as the service gives it; the walk to the stop along real paths, lit paths only if you like, or by rental scooter
+
+TRAFFIC LIGHTS THAT COUNT
+A cycling time without traffic lights is a cycling time for an empty country. RadPendler pulls the signals and main roads along the corridor from OpenStreetMap, counts the junctions on your route and draws them on the map. Journey time is distance ÷ speed plus the wait per light — both adjustable, because both depend on you.
+
+RAIN WHERE YOU RIDE
+Not "40% chance of rain", but rain at the points of your route at the minutes you are there, from the German Weather Service nowcast and from Open-Meteo. The radar frames run over the map from now to two hours ahead with your position marker moving along. How much rain puts the bike on the train is your setting.
+
+BIKES ON TRAINS, DECIDED BY YOU
+No timetable reliably knows whether your bike may come. What the operator guarantees reads "bike yes". Everything else is "unclear" — and is still offered, with the caveat, rather than quietly disappearing. A list in the settings lets you set every line to yes, no or open.
+
+COUNTDOWN TO LEAVING
+Top right, the clock runs down to leaving — departure minus your getting-ready time, not to the departure itself. It changes colour as it goes and warns you by notification even when the app is closed. One tap switches it off when you are not taking that train.
+
+ACROSS GERMANY AND BEYOND
+In Berlin and Brandenburg the VBB answers — it is more accurate there and is the only source that says, train by train, whether bikes may come. Everything beyond is answered by Transitous, the volunteer-run MOTIS instance on the nationwide DELFI dataset, which plans bike and train in one go.
+
+ON iPAD AND APPLE WATCH
+At regular width everything stands side by side: the plan on the left, the map full height on the right. On the watch: the countdown in the same colour as on the phone, the journey with all its legs, and the four categories to switch between — and what you pick there, the phone takes over. The watch never plans by itself: it shows what the phone last sent, and how old that is.
+
+YOUR ADDRESSES STAY YOURS
+The app ships with no addresses and contains none. What you type stays on your devices and in your own iCloud; it goes to no server of this project, because there is none. No account, no sign-in, no analytics, no advertising.
+
+RadPendler is open source (MIT).
+
+Data sources: the VBB-API of Verkehrsverbund Berlin-Brandenburg (timetable and real time in Berlin/Brandenburg), Transitous and MOTIS on the DELFI dataset, Apple Maps, BRouter on OpenStreetMap data, OpenStreetMap via Overpass (© OpenStreetMap contributors, ODbL), Deutscher Wetterdienst and Open-Meteo.
+
+All times without guarantee.
+```
+
+### What's New (1.26)  [1768]
+```
+• Ready for the new VBB timetable server: from 30 November the app finds bus and train connections on the new system — older versions will then find no VBB connection for addresses. Please update.
+• Walking to the stop along real paths: the walk to the first stop and from the last one to your destination is now routed along streets and paths instead of a straight line.
+• New: “Lit paths only” — after dark, the walk avoids unlit paths. Where unlit metres remain, the trip says so.
+• New: “Rental scooters and bikes to the stop” — the app also shows the best connection with a rental scooter or bike when it arrives earlier, and opens the vehicle right in the provider’s app.
+• Transit and Bike + rail show what the trip is made of as a bar, like the bike route: walk, unlit, rental, bike, train, bus.
+• The pill at the top left shows the weather on your route: temperature and whether and when it will rain. While riding it shows time, battery and weather.
+• While riding, the overview map shows the whole trip, the current rain radar and the track so far. Arrow and map glide smoothly instead of jumping — in the car, too.
+• A tidier ride screen: start and destination on two lines, remaining kilometres in the box, time left and arrival larger.
+• Once you arrive, the direction flips right away for the way back.
+• Start and destination no longer count as stops — not in the heat map either.
+• “End the ride?” tells you where the ride is kept — on your devices and in your private iCloud — and what it is good for.
+• Short stretches of cobblestones (up to 200 m) no longer cost an otherwise good bike line its place; longer ones are still avoided.
+• Fixed: after turning around, the new route could fail to appear and the old one stayed on the opposite direction.
+```
+
+### Keywords (100)  [90]
+commute,bike,cycling,route,train,transit,bike on train,rain radar,traffic lights,countdown
+
+### Support-URL  [43]
+https://skyvane.app/radpendler-app/#support
+
+### Marketing-URL  [31]
+https://skyvane.app/radpendler/
+
+### Version  [150]
+1.26  ⚠ open: newest version with store texts. The store has 1.28.1, `main` is at 1.30 (71); What's New for 1.27–1.30 still missing (`/whatsnew 1.30`)
+
+### Copyright  [9]
+© 2026 AK
+
+### Build  [55]
+66 (for 1.26; repo currently at 71, assigned at upload)
+
+### App Review notes  [2620]
+```
+RadPendler compares four ways to commute – bike, bike + train, car, bus & train – for the same trip, side by side.
+
+1. Purpose and audience: commuters, mainly in Germany, who want to decide each day whether to ride, take the train or drive. The app ships with no addresses.
+2. How to test: no account, no sign-in. The app starts empty: choose start and destination in the header, e.g. Alexanderplatz, Berlin → Potsdam Hauptbahnhof. Tap the bike option, then "Record ride" to see the ride screen. Background modes, each active only during a ride the user starts with "Record ride" and ends with "End ride": (1) location – records the ridden track; the blue indicator is shown, the app asks for "While Using" only and never for "Always". (2) audio – short turn cues (under one second each, mixed with and ducking other audio, never stopping it) so a cyclist can keep the phone in a pocket; can be switched off in Settings → Record ride. (3) fetch – a BGAppRefreshTask re-checks the timetable so the departure reminder the user set stays correct.
+3. External services: no AI, no third-party SDKs, no advertising, no own backend for routing. To compute a route, start and destination coordinates go to: VBB-API (vbb.hafas.cloud, official API of Verkehrsverbund Berlin-Brandenburg), Transitous/MOTIS (api.transitous.org), Apple MapKit, BRouter (brouter.de), OpenStreetMap via Overpass (traffic lights and roads in the route corridor), Deutscher Wetterdienst (radar tiles) and Open-Meteo (rain along the route). Addresses, settings and recorded rides stay on the device and in the user's own iCloud. Since 1.29 the app sends one anonymous launch report per start (random install ID, app version, App Store/TestFlight) to our own counter at stats.skyvane.app; no location or content, not linked to the user, no tracking, can be switched off in Settings → Anonymous usage statistics. Declared in App Privacy as Usage Data > Product Interaction (Analytics) and in the privacy manifest, together with Precise Location (App Functionality, not linked).
+4. Regional differences: timetables are most complete in Germany (VBB in Berlin/Brandenburg, Transitous on the nationwide DELFI dataset beyond). The rain radar of Deutscher Wetterdienst covers Germany. Bike and car routes work elsewhere too.
+5. Third-party rights: map and road data © OpenStreetMap contributors (ODbL), credited in the app; VBB-API used with the operator's consent and its own access ID; Transitous data per its source list; weather from Deutscher Wetterdienst and Open-Meteo. All times without guarantee.
+
+No account, no user-generated content, no paid content.
+```
+
+### Category  [109]
+Primary: Navigation · Secondary: Travel  ⚠ open: iTunes lookup (23.12.2026) shows “Sports” as second category
+
+### Age rating  [96]
+4+ (no objectionable content, no ads, no purchases, no user content, no unrestricted web access)
+
+### Privacy policy URL  [39]
+https://skyvane.app/radpendler-privacy/
+
+### Data types (App-Datenschutz)  [394]
+Location → Precise Location · purpose App Functionality · not linked to you · no tracking. Usage Data → Product Interaction · purpose Analytics · not linked · no tracking (StartPing, since 1.29). Everything else: not collected. Matches `PrivacyInfo.xcprivacy`. ⚠ open: since 1.30 an embedded YouTube player (only when a link is set) sends the device IP to Google – check before submitting 1.30.
+
+### Availability  [124]
+Free · all countries and regions · iPhone, iPad and Apple Watch · Mac with Apple silicon / Vision Pro: ⚠ open (not recorded)
+
+
+
+==============================================================================
+# ARCHIV — ältere Fassungen und Hintergrund. NICHT eintragen.
+==============================================================================
+
+## RadPendler — App-Store-Metadaten
 
 Alles, was App Store Connect abfragt, in der Reihenfolge, in der es abgefragt
 wird. Die Zeichengrenzen sind Apples und werden eingehalten; die Zahlen in
@@ -10,7 +258,7 @@ Fassung von Name, Untertitel, Keywords und Beschreibung steht am Ende und
 gehört in die Lokalisierung **Englisch (USA)**, damit die Seite in Stores
 außerhalb Deutschlands nicht leer aussieht.
 
-## Einreichungs-Checkliste (1.26, Build 66 — die einzureichende Fassung)
+### Einreichungs-Checkliste (1.26, Build 66 — die einzureichende Fassung)
 
 Im Store steht 1.21 (freigegeben 15.10.2026); 1.22 bis 1.25 waren nur TestFlight. Muss vor dem
 30.11.2026 freigegeben sein — ab dann finden ältere Fassungen für Adressen keine VBB-Verbindung.
@@ -30,7 +278,7 @@ Paket: `/storepaket` → `build/storepaket-1.26/` (Felder, Bilder, `LIESMICH.md`
    auf dem Gerät; die Regenfrage geht wie bisher an Open-Meteo). Weiter angesprochen: `vbb.hafas.cloud`,
    Leihgeräte über Transitous.
 
-## Einreichungs-Checkliste (1.18, Build 58)
+### Einreichungs-Checkliste (1.18, Build 58)
 
 Was seit der 1.8.1-Liste dazugekommen ist; alles andere gilt wie dort. Im Store steht 1.13;
 1.14 bis 1.17 waren nur TestFlight.
@@ -59,7 +307,7 @@ Was seit der 1.8.1-Liste dazugekommen ist; alles andere gilt wie dort. Im Store 
    Neu **auf dem Gerät** (nicht übertragen): die Radrouten der letzten 24 Stunden im
    Zwischenspeicher der App.
 
-## Einreichungs-Checkliste (1.8.1, Build 45)
+### Einreichungs-Checkliste (1.8.1, Build 45)
 
 Was seit 1.5 dazugekommen ist, steht in **fett**; alles andere gilt wie in der
 1.5-Liste darunter.
@@ -102,7 +350,7 @@ Was seit 1.5 dazugekommen ist, steht in **fett**; alles andere gilt wie in der
    Schema)
 8. Alles Übrige (URLs, Alterseinstufung, Kategorie, Preis) wie 1.5
 
-## Einreichungs-Checkliste (1.5, Build 40)
+### Einreichungs-Checkliste (1.5, Build 40)
 
 Der Stand, der in den Store soll. Was seit 1.4 dazugekommen ist, steht in
 **fett**; alles andere gilt unverändert und ist unten ausgeführt.
@@ -127,7 +375,7 @@ Der Stand, der in den Store soll. Was seit 1.4 dazugekommen ist, steht in
    seit dem 26.09.2026 als GitHub Pages veröffentlicht**
 8. Alterseinstufung 4+, Kategorie Navigation / Reisen, Preis kostenlos
 
-## Einreichungs-Checkliste (1.4, Build 38)
+### Einreichungs-Checkliste (1.4, Build 38)
 
 Der Stand, der in den Store soll. Was seit der 1.0-Liste dazugekommen ist,
 steht in **fett**; alles andere gilt unverändert und ist unten ausgeführt.
@@ -154,7 +402,7 @@ steht in **fett**; alles andere gilt unverändert und ist unten ausgeführt.
    sein, bevor die URLs gültig sind
 8. Alterseinstufung 4+, Kategorie Navigation / Reisen, Preis kostenlos
 
-## Einreichungs-Checkliste (1.0, Build 22)
+### Einreichungs-Checkliste (1.0, Build 22)
 
 Die erste Einreichung überhaupt: bisher lief RadPendler nur über TestFlight,
 intern. In App Store Connect, auf der Versionsseite 0.12.1:
@@ -198,15 +446,15 @@ intern. In App Store Connect, auf der Versionsseite 0.12.1:
     auch bei gesperrtem Bildschirm — wie eine Navigations-App. Außerhalb einer
     Fahrt spielt sie nichts. Abschaltbar unter Einstellungen → Aufzeichnen.“*
 
-## Name (max 30)
+### Name (max 30)
 
 RadPendler  [10]
 
-## Untertitel (max 30)
+### Untertitel (max 30)
 
 Pendeln: Rad, Bahn oder Auto?  [29]
 
-## Werbetext (max 170)
+### Werbetext (max 170)
 
 Vier Wege zur Arbeit nebeneinander: Rad, Rad + Bahn, Auto, Bus & Bahn. Mit
 Ampeln auf der Strecke, Regen je Streckenpunkt und einem Countdown bis zum
@@ -215,7 +463,7 @@ Losgehen.  [159]
 Der Werbetext lässt sich ohne neue Version ändern — hier gehört hin, was gerade
 neu ist, nicht was immer gilt.
 
-## Beschreibung (max 4000)
+### Beschreibung (max 4000)
 
 Länge: **3991** von 4000 Zeichen. Stand 1.26.
 
@@ -306,7 +554,7 @@ ODbL), Deutscher Wetterdienst und Open-Meteo.
 Alle Zeiten ohne Gewähr.
 ```
 
-## Was ist neu (1.26)
+### Was ist neu (1.26)
 
 Für das Feld „Neue Funktionen“ der Version 1.26 (DE 1848, EN 1802 Zeichen, max 4000). Deckt alles
 seit 1.21 ab — das ist die Fassung im Store (iTunes-Abfrage am 04.11.2026, freigegeben 15.10.2026);
@@ -378,7 +626,7 @@ English:
   one stayed on the opposite direction.
 ```
 
-## Was ist neu (1.18)
+### Was ist neu (1.18)
 
 Für das Feld „Neue Funktionen“ der Version 1.18 (DE 1706, EN 1561 Zeichen, max
 4000). Deckt alles seit 1.13 ab — das ist die Fassung im Store (App Store Connect,
@@ -445,7 +693,7 @@ English:
   of a single ride.
 ```
 
-## Was ist neu (1.17)
+### Was ist neu (1.17)
 
 Für das Feld „Neue Funktionen“ der Version 1.17 (DE 1326, EN 1136 Zeichen, max
 4000). Deckt alles seit 1.13 ab — das ist die Fassung, die laut App Store Connect im
@@ -499,7 +747,7 @@ English:
   of a single ride.
 ```
 
-## Was ist neu (1.10.2)
+### Was ist neu (1.10.2)
 
 Für das Feld „Neue Funktionen“ der Version 1.10.2 (DE 1281, EN 1167 Zeichen, max
 4000). Deckt alles seit 1.9 ab (1.10 und 1.10.1 waren nur TestFlight).
@@ -552,7 +800,7 @@ English:
 • Bike + train outside Berlin and Brandenburg uses your own speed.
 ```
 
-## Was ist neu (1.9)
+### Was ist neu (1.9)
 
 Für das Feld „Neue Funktionen“ der Version 1.9, falls 1.8.1 schon im Store ist; sonst
 gehören diese Punkte an den Anfang der Liste von 1.8.1.
@@ -574,7 +822,7 @@ gehören diese Punkte an den Anfang der Liste von 1.8.1.
   Farbskala, die zu einer Radfahrt passt.
 ```
 
-## Was ist neu (1.8.1)
+### Was ist neu (1.8.1)
 
 Für das Feld „Neue Funktionen“ der Version 1.8.1 (max 4000, hier 1799). Deckt alles seit
 der Store-Fassung 1.5 ab (1.6, 1.6.1, 1.7 waren nur TestFlight):
@@ -616,7 +864,7 @@ HINTERHER
   zählt zur Pause.
 ```
 
-## Was ist neu (1.5)
+### Was ist neu (1.5)
 
 Für das Feld „Neue Funktionen“ der Version 1.5 (max 4000, hier 1257):
 
@@ -647,7 +895,7 @@ Das Menü im Querformat zeigt wieder alle Einträge, und die Anzeigen auf der
 Fahrtseite gehen einander nicht mehr über den Weg.
 ```
 
-## Was ist neu (1.4)
+### Was ist neu (1.4)
 
 Für das Feld „Neue Funktionen“ der Version 1.4 (max 4000, hier 1063):
 
@@ -677,14 +925,14 @@ AUSSERDEM
   dieselbe Antwort, und zwischen den Boxen zu springen kostet gar nichts.
 ```
 
-## Keywords (max 100, kommagetrennt, ohne Leerzeichen)
+### Keywords (max 100, kommagetrennt, ohne Leerzeichen)
 
 Pendeln,Arbeitsweg,Fahrrad,Radroute,Fahrradmitnahme,Bahn,VBB,ÖPNV,Regenradar,Ampeln,Countdown,Route  [99]
 
 Der App-Name selbst wird von Apple mitindiziert und gehört nicht in die
 Keywords; „RadPendler“, „Pendler“ und „Rad“ stehen deshalb nicht drin.
 
-## Kategorie
+### Kategorie
 
 Primär: **Navigation** — Sekundär: **Reisen**
 
@@ -692,7 +940,7 @@ Navigation, weil das Ergebnis eine Route ist, die auf einer Karte liegt; Reisen
 als zweite, weil Fahrpläne und Verbindungen den zweiten Teil ausmachen. Nicht
 „Gesundheit und Fitness“: die App misst nichts an dir.
 
-## Alterseinstufung
+### Alterseinstufung
 
 **4+** — keine anstößigen Inhalte, keine Werbung, keine In-App-Käufe, keine
 Nutzerinhalte, kein Chat, kein Glücksspiel, kein uneingeschränkter Webzugriff.
@@ -702,14 +950,14 @@ Webzugriffs: keiner“** — die zwei Links im Menü (transitous.org/sources und
 openstreetmap.org/copyright) öffnen Safari und sind damit kein eingebauter
 Browser.
 
-## Copyright
+### Copyright
 
 © 2026 AK
 
 So steht es auch im Menü der App. Kein Klarname, das ist Absicht — siehe
 Datenschutz.
 
-## Support-URL
+### Support-URL
 
 https://skyvane.app/radpendler-app/#support
 
@@ -717,7 +965,7 @@ Das App-Repository ist zwar öffentlich, aber ein Issue-Tracker ist keine
 Support-Seite; die Marketingseite trägt den Abschnitt „Support“ mit der
 Adresse, an die geschrieben wird, und was in die Mail gehört.
 
-## Marketing-URL
+### Marketing-URL
 
 https://skyvane.app/radpendler-app/
 
@@ -725,14 +973,14 @@ Quelle: `appstore/pages/radpendler-app/index.html` in diesem Repository,
 gedacht für ein eigenes öffentliches Repository `DeepSkyPlan/radpendler-app`
 mit GitHub Pages aus `main` — so wie `vorsim-app` und `vorsim-privacy`.
 
-## Datenschutz-URL
+### Datenschutz-URL
 
 https://skyvane.app/radpendler-privacy/
 
 Quelle: `appstore/pages/radpendler-privacy/index.html`, gedacht für
 `DeepSkyPlan/radpendler-privacy`.
 
-## App-Datenschutz — die Antworten auf den Fragebogen
+### App-Datenschutz — die Antworten auf den Fragebogen
 
 **Ein einziger Datentyp: Genauer Standort.** Verwendungszweck
 *App-Funktionalität*, **nicht** mit der Identität verknüpft, **kein** Tracking.
@@ -779,7 +1027,7 @@ Was trotzdem gesagt gehört, und was die Datenschutzseite ausdrücklich sagt:
   `TripSnapshot` enthält bewusst keine Koordinaten und keine Routen, nur Zeiten,
   Linien und Farben
 
-## Datenschutzmanifest (`PrivacyInfo.xcprivacy`)
+### Datenschutzmanifest (`PrivacyInfo.xcprivacy`)
 
 **Liegt seit Build 38 bei** (`RadPendler/Resources/PrivacyInfo.xcprivacy`) und
 wandert als Datei ins Paket — nachgeprüft am Archiv. Was drinsteht:
@@ -798,7 +1046,7 @@ mit den Antworten im Formular übereinstimmen — steht dort „wird nicht erhob
 und im Manifest das Gegenteil, ist das ein Widerspruch in der eigenen
 Einreichung.
 
-## Screenshots
+### Screenshots
 
 Hochkant, weil die App hochkant ist. Die Größen, die App Store Connect für die
 beiden Schächte annimmt, sind kurz; alles andere wird beim Hochladen abgelehnt:
@@ -850,7 +1098,7 @@ der die App lernt: der gemessene Schnitt und die wirklich kostenden Kreuzungen
 gehen in die nächste Planung ein. Deshalb gehört sie in die Bilder — ohne sie
 sieht die App wie ein reiner Planer aus.
 
-### Neu aufnehmen
+#### Neu aufnehmen
 
 **Seit 04.11.2026 in einem Befehl: `./dev shots [iphone-6.3|iphone-6.9|ipad-13]`**
 (`tools/store_shots.sh`) — eigene Simulatoren `RP …`, Adressen, Ortung und zwei Läufe je Gerät wie
@@ -941,7 +1189,7 @@ geplant, das Band ist weg, und im Kopf steht stattdessen der Zähler „1×“.
   zeigt ein weißes Gitter statt einer Karte; der zweite ist gut. Also immer
   zweimal laufen lassen und die Bilder ansehen.
 
-### Apple Watch (46 mm) — 4 Bilder, 416 × 496
+#### Apple Watch (46 mm) — 4 Bilder, 416 × 496
 
 App Store Connect hat für watchOS einen eigenen Satz. Die vier Aufnahmen aus
 `screenshots/watch-46/` in den Slot „Apple Watch Series 10 (46 mm)“:
@@ -957,28 +1205,28 @@ Die Uhr plant nichts selbst; sie zeigt den Plan des iPhones und zählt darauf
 herunter. Das gehört in den Bildtext, damit niemand eine eigenständige
 Uhren-App erwartet.
 
-## Englische Fassung (Lokalisierung „Englisch (USA)“)
+### Englische Fassung (Lokalisierung „Englisch (USA)“)
 
-### Name (max 30)
+#### Name (max 30)
 
 RadPendler  [10]
 
-### Subtitle (max 30)
+#### Subtitle (max 30)
 
 Bike, train or car to work  [26]
 
-### Promotional text (max 170)
+#### Promotional text (max 170)
 
 Four ways to work side by side: bike, bike + train, car, bus & train. With the
 traffic lights on the route, rain point by point, and a countdown to leaving.
 [156]
 
-### Keywords (max 100)
+#### Keywords (max 100)
 
 commute,bike,cycling,route,train,transit,bike on train,rain radar,traffic
 lights,countdown  [90]
 
-### What's New (1.9)
+#### What's New (1.9)
 
 ```
 • Motorcycle instead of car: a switch under Settings → Car. The app assumes you
@@ -996,7 +1244,7 @@ lights,countdown  [90]
   scale that fits a bike ride.
 ```
 
-### What's New (1.8.1)
+#### What's New (1.8.1)
 
 For the field “What’s New in This Version” of 1.8.1 (max 4000, here 1741):
 
@@ -1036,7 +1284,7 @@ AFTERWARDS
 • Older rides are recalculated once: standing before a pause counts as pause.
 ```
 
-### Description
+#### Description
 
 Length: **3623** of 4000 characters. As of 1.18.
 
@@ -1119,7 +1367,7 @@ contributors, ODbL), Deutscher Wetterdienst and Open-Meteo.
 All times without guarantee.
 ```
 
-## Was der Nutzer selbst tun muss
+### Was der Nutzer selbst tun muss
 
 Alles, was nicht aus diesem Repository heraus geht:
 
